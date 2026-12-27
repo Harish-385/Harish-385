@@ -10,29 +10,29 @@
       .paper { fill: #141619; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .shine { animation: sweep 4s ease-in-out infinite both; }
-      .stroke0 { stroke-dasharray: 148; animation: pen0 5s linear -3.7s infinite; }
-      .stroke1 { stroke-dasharray: 99; animation: pen1 5s linear -3.7s infinite; }
-      .stroke2 { stroke-dasharray: 116; animation: pen2 5s linear -3.7s infinite; }
-      .stroke3 { stroke-dasharray: 307; animation: pen3 5s linear -3.7s infinite; }
-      .stroke4 { stroke-dasharray: 4; animation: pen4 5s linear -3.7s infinite; }
-      .stroke5 { stroke-dasharray: 348; animation: pen5 5s linear -3.7s infinite; }
-      .stroke6 { stroke-dasharray: 331; animation: pen6 5s linear -3.7s infinite; }
-      .stroke7 { stroke-dasharray: 300; animation: pen7 5s linear -3.7s infinite; }
+      .shine { animation: sweep 2.2s ease-in-out infinite both; }
+      .stroke0 { stroke-dasharray: 148; animation: pen0 3s linear -2.2s infinite; }
+      .stroke1 { stroke-dasharray: 99; animation: pen1 3s linear -2.2s infinite; }
+      .stroke2 { stroke-dasharray: 116; animation: pen2 3s linear -2.2s infinite; }
+      .stroke3 { stroke-dasharray: 307; animation: pen3 3s linear -2.2s infinite; }
+      .stroke4 { stroke-dasharray: 4; animation: pen4 3s linear -2.2s infinite; }
+      .stroke5 { stroke-dasharray: 348; animation: pen5 3s linear -2.2s infinite; }
+      .stroke6 { stroke-dasharray: 331; animation: pen6 3s linear -2.2s infinite; }
+      .stroke7 { stroke-dasharray: 300; animation: pen7 3s linear -2.2s infinite; }
 
-      .glint0 { stroke-dasharray: 44 500; animation: glint0 3.6s linear infinite; }
-      .glint1 { stroke-dasharray: 40 500; animation: glint1 3.6s linear infinite; }
-      .glint2 { stroke-dasharray: 42 500; animation: glint2 3.6s linear infinite; }
-      .glint3 { stroke-dasharray: 56 500; animation: glint3 3.6s linear infinite; }
-      .glint4 { animation: glint4 3.6s linear infinite; }
-      .glint5 { stroke-dasharray: 60 500; animation: glint5 3.6s linear infinite; }
-      .glint6 { stroke-dasharray: 58 500; animation: glint6 3.6s linear infinite; }
-      .glint7 { stroke-dasharray: 64 500; animation: glint7 3.6s linear infinite; }
+      .glint0 { stroke-dasharray: 44 500; animation: glint0 1.8s linear infinite; }
+      .glint1 { stroke-dasharray: 40 500; animation: glint1 1.8s linear infinite; }
+      .glint2 { stroke-dasharray: 42 500; animation: glint2 1.8s linear infinite; }
+      .glint3 { stroke-dasharray: 56 500; animation: glint3 1.8s linear infinite; }
+      .glint4 { animation: glint4 1.8s linear infinite; }
+      .glint5 { stroke-dasharray: 60 500; animation: glint5 1.8s linear infinite; }
+      .glint6 { stroke-dasharray: 58 500; animation: glint6 1.8s linear infinite; }
+      .glint7 { stroke-dasharray: 64 500; animation: glint7 1.8s linear infinite; }
     }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
-      10%, 36% { opacity: .24; }
-      54%, 100% { opacity: 0; transform: translateX(145%); }
+      12%, 48% { opacity: .28; }
+      66%, 100% { opacity: 0; transform: translateX(145%); }
     }
     @keyframes pen0 {
       0%, 78.160% { stroke-dashoffset: 0; opacity: 1; }

@@ -18,18 +18,18 @@
   }
   @media (prefers-reduced-motion: no-preference) {
 
-    .frame { animation: draw .95s cubic-bezier(.2,.7,.2,1) both; }
-    .accent { animation: draw .65s .2s cubic-bezier(.2,.7,.2,1) both; }
+    .frame { animation: draw .65s cubic-bezier(.2,.7,.2,1) both; }
+    .accent { animation: draw .45s .15s cubic-bezier(.2,.7,.2,1) both; }
   }
 
   .gleam { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .gleam { animation: gleam 4.5s ease-in-out infinite both; }
+    .gleam { animation: gleam 2.2s ease-in-out infinite both; }
   }
   @keyframes gleam {
     0% { opacity: 0; transform: translateX(-42%); }
-    10%, 34% { opacity: .18; }
-    50%, 100% { opacity: 0; transform: translateX(118%); }
+    12%, 48% { opacity: .22; }
+    66%, 100% { opacity: 0; transform: translateX(118%); }
   }
 
   @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }

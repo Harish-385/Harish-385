@@ -18,12 +18,12 @@
     }
     .shine { opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .shine { animation: sweep 4.5s ease-in-out .4s infinite both; }
+      .shine { animation: sweep 2.4s ease-in-out .16s infinite both; }
     }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
-      10%, 36% { opacity: .20; }
-      54%, 100% { opacity: 0; transform: translateX(145%); }
+      12%, 46% { opacity: .24; }
+      64%, 100% { opacity: 0; transform: translateX(145%); }
     }
   </style>
   <defs>

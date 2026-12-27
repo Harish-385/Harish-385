@@ -18,14 +18,14 @@
     }
     .highlight, .shine { opacity: 0; fill: currentColor; }
     @media (prefers-reduced-motion: no-preference) {
-      .highlight { animation: focus 5s ease-in-out infinite both; }
-      .shine { animation: sweep 4.5s ease-in-out .55s infinite both; }
+      .highlight { animation: focus 2.4s ease-in-out infinite both; }
+      .shine { animation: sweep 2.4s ease-in-out .24s infinite both; }
     }
-    @keyframes focus { 0%, 18%, 100% { opacity: 0; } 9% { opacity: .12; } }
+    @keyframes focus { 0%, 24%, 100% { opacity: 0; } 12% { opacity: .14; } }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
-      10%, 36% { opacity: .20; }
-      54%, 100% { opacity: 0; transform: translateX(145%); }
+      12%, 46% { opacity: .24; }
+      64%, 100% { opacity: 0; transform: translateX(145%); }
     }
   </style>
   <defs>
@@ -40,10 +40,10 @@
   <rect class="paper" width="1000" height="355"/>
   <g class="shine"><rect transform="skewX(-20)" x="0" width="420" height="355" fill="url(#light)"/></g>
   <path class="bands" stroke-width="24" d="M735 108L863 -20 M789 108L917 -20"/>
-  <rect class="highlight" x="32" y="101" width="936" height="57" rx="7" style="animation-delay:0.2s"/>
-  <rect class="highlight" x="32" y="162" width="936" height="57" rx="7" style="animation-delay:0.65s"/>
-  <rect class="highlight" x="32" y="223" width="936" height="57" rx="7" style="animation-delay:1.1s"/>
-  <rect class="highlight" x="32" y="284" width="936" height="57" rx="7" style="animation-delay:1.55s"/>
+  <rect class="highlight" x="32" y="101" width="936" height="57" rx="7" style="animation-delay:0s"/>
+  <rect class="highlight" x="32" y="162" width="936" height="57" rx="7" style="animation-delay:0.22s"/>
+  <rect class="highlight" x="32" y="223" width="936" height="57" rx="7" style="animation-delay:0.44s"/>
+  <rect class="highlight" x="32" y="284" width="936" height="57" rx="7" style="animation-delay:0.66s"/>
   <text class="heading" x="42" y="68" font-size="44">Technical expertise</text>
   <path class="rule" d="M42 99h916"/>
   <text class="label" x="42" y="139" font-size="14">AI &amp; ML</text>

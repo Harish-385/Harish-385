@@ -15,15 +15,15 @@
   }
   .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .project .shine, .social .shine { animation: sweep 4.5s ease-in-out infinite both; }
+    .project .shine, .social .shine { animation: sweep 2.4s ease-in-out infinite both; }
   }
   @keyframes sweep {
     0% { opacity: 0; transform: translateX(-45%); }
-    10%, 36% { opacity: .20; }
-    54%, 100% { opacity: 0; transform: translateX(145%); }
+    12%, 46% { opacity: .24; }
+    64%, 100% { opacity: 0; transform: translateX(145%); }
   }
 
-    .project .shine { animation-delay: 1.71s; }
+    .project .shine { animation-delay: 0.84s; }
   </style>
   <defs>
     <linearGradient id="light">
