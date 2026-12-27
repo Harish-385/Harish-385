@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 400 320" role="img" aria-labelledby="title">
-  <title id="title">Technical stack</title>
+  <title id="title">Technical expertise</title>
   <style>
     svg { color: #090a0c; }
     .paper { fill: #f7f8fa; }
@@ -16,18 +16,21 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
+    .highlight { opacity: 0; fill: currentColor; }
     @media (prefers-reduced-motion: no-preference) {
-      .bands { animation: drift 16s ease-in-out infinite alternate; }
-      .pulse { animation: travel 9s ease-in-out infinite alternate; }
+      .highlight { animation: focus 32s ease-in-out infinite both; }
     }
-    @keyframes drift { to { transform: translateX(5%); } }
-    @keyframes travel { to { transform: translateX(80%); } }
+    @keyframes focus { 0%, 4%, 100% { opacity: 0; } 2% { opacity: .10; } }
   </style>
   <clipPath id="bounds"><rect width="400" height="320" rx="12"/></clipPath>
   <g clip-path="url(#bounds)">
   <rect class="paper" width="400" height="320"/>
   <path class="bands" stroke-width="11" d="M302 58L380 -20 M329 58L407 -20"/>
-  <text class="heading" x="22" y="43" font-size="28">Technical stack</text>
+  <rect class="highlight" x="12" y="60" width="376" height="57" rx="7" style="animation-delay:19.70s"/>
+  <rect class="highlight" x="12" y="123" width="376" height="57" rx="7" style="animation-delay:20.76s"/>
+  <rect class="highlight" x="12" y="186" width="376" height="57" rx="7" style="animation-delay:21.82s"/>
+  <rect class="highlight" x="12" y="249" width="376" height="57" rx="7" style="animation-delay:22.88s"/>
+  <text class="heading" x="22" y="43" font-size="28">Technical expertise</text>
   <text class="label" x="22" y="82" font-size="13">AI &amp; ML</text>
   <text class="body" x="22" y="108" font-size="16">Python · scikit-learn · LangChain · RAG / LLMs</text>
   <text class="label" x="22" y="145" font-size="13">BACKEND</text>

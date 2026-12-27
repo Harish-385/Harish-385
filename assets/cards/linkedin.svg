@@ -13,20 +13,16 @@
     .sub { fill: #cbd0d6; }
     .edge { stroke: #42474e; }
   }
+  .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .shine { opacity: .095; animation: sweep 12s ease-in-out infinite both; }
-    .spark { animation: glint 12s ease-in-out infinite both; }
+    .project .shine { animation: sweep 32s ease-in-out infinite both; }
   }
   @keyframes sweep {
-    0% { transform: translateX(-50%); }
-    30%, 100% { transform: translateX(115%); }
-  }
-  @keyframes glint {
-    0%, 28%, 100% { transform: translate(0,0); }
-    21% { transform: translate(2px,-2px); }
+    0% { opacity: .13; transform: translateX(-50%); }
+    5.6%, 100% { opacity: .13; transform: translateX(145%); }
   }
 
-    .shine, .spark { animation-delay: 0.48s; }
+    .project .shine { animation-delay: 8.55s; }
   </style>
   <defs>
     <linearGradient id="light">
@@ -37,7 +33,7 @@
     <clipPath id="frame"><rect width="490" height="64" rx="13"/></clipPath>
   </defs>
   <rect class="paper" x=".5" y=".5" width="489" height="63" rx="13"/>
-  <g clip-path="url(#frame)">
+  <g class="social" clip-path="url(#frame)">
     <g class="shine"><rect transform="skewX(-20)" x="0" width="205.79999999999998" height="64" fill="url(#light)"/></g>
   </g>
   <g fill="currentColor">

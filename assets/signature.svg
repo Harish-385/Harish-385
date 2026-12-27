@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="241" viewBox="0 0 1000 241" role="img">
+  <title>Harish S · Curious by nature. Engineer by choice. · Tamil Nadu, India</title>
+  <style>
+    svg { color: #101114; }
+    .paper { fill: #f7f8fa; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fafafa; }
+      .paper { fill: #141619; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .stroke0 { stroke-dasharray: 148; animation: pen0 32s linear infinite; }
+      @keyframes pen0 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 88.050% { stroke-dashoffset: 148; opacity: 1; }
+        89.071%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke1 { stroke-dasharray: 99; animation: pen1 32s linear infinite; }
+      @keyframes pen1 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 89.071% { stroke-dashoffset: 99; opacity: 1; }
+        89.753%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke2 { stroke-dasharray: 116; animation: pen2 32s linear infinite; }
+      @keyframes pen2 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 89.753% { stroke-dashoffset: 116; opacity: 1; }
+        90.553%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke3 { stroke-dasharray: 307; animation: pen3 32s linear infinite; }
+      @keyframes pen3 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 90.553% { stroke-dashoffset: 307; opacity: 1; }
+        92.671%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke4 { stroke-dasharray: 4; animation: pen4 32s linear infinite; }
+      @keyframes pen4 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 92.671% { stroke-dashoffset: 4; opacity: 1; }
+        92.698%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke5 { stroke-dasharray: 348; animation: pen5 32s linear infinite; }
+      @keyframes pen5 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 92.698% { stroke-dashoffset: 348; opacity: 1; }
+        95.098%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke6 { stroke-dasharray: 331; animation: pen6 32s linear infinite; }
+      @keyframes pen6 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 95.098% { stroke-dashoffset: 331; opacity: 1; }
+        97.381%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .stroke7 { stroke-dasharray: 300; animation: pen7 32s linear infinite; }
+      @keyframes pen7 {
+        0%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 0; }
+        88.01%, 97.381% { stroke-dashoffset: 300; opacity: 1; }
+        99.450%, 100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+    }
+  </style>
+  <rect class="paper" width="1000" height="241" rx="12"/>
+  <g transform="translate(320 14) scale(1)">
+  <g fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <path class="stroke0" d="M15 42 Q8 10 46 8 Q57 8 50 27 L24 91"/>
+    <path class="stroke1" d="M5 64 Q38 42 100 43"/>
+    <path class="stroke2" d="M104 11 Q83 35 70 78 Q68 96 98 68"/>
+    <path class="stroke3" d="M123 59 C117 41 89 73 97 82 Q103 89 125 55 Q109 95 136 72 L150 53 Q142 80 139 83 Q155 49 166 56 Q159 74 179 58 Q160 98 194 67"/>
+    <path class="stroke4" d="M188 40 l2 -3"/>
+    <path class="stroke5" d="M211 54 Q197 49 194 64 C193 72 208 80 190 84 Q174 85 217 60 C252 18 250 -5 237 12 Q225 26 210 85 Q234 45 235 61 Q219 102 266 64"/>
+    <path class="stroke6" d="M339 29 C358 -5 299 9 279 38 C261 65 346 47 323 76 C303 100 246 94 267 78 Q292 62 353 66"/>
+    <path class="stroke7" stroke-width="1.8" d="M54 107 Q187 88 342 102"/>
+  </g>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="500" y="166" font-family="Times New Roman, serif" font-style="italic" font-size="27">Curious by nature. Engineer by choice.</text>
+    <text x="500" y="208" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">TAMIL NADU, INDIA</text>
+  </g>
+</svg>

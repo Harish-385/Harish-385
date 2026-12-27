@@ -16,12 +16,6 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .bands { animation: drift 16s ease-in-out infinite alternate; }
-      .pulse { animation: travel 9s ease-in-out infinite alternate; }
-    }
-    @keyframes drift { to { transform: translateX(5%); } }
-    @keyframes travel { to { transform: translateX(80%); } }
   </style>
   <clipPath id="bounds"><rect width="400" height="61" rx="12"/></clipPath>
   <g clip-path="url(#bounds)">

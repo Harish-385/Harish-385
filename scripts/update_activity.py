@@ -17,7 +17,15 @@ STYLE = '''<style>
     svg { --paper:#141619; --ink:#fafafa; --body:#ced1d5;
           --day0:#2b2e33; --day1:#61656b; --day2:#94989e; --day3:#c6c9cd; --day4:#fff; }
   }
-  @media (prefers-reduced-motion: reduce) { .motion { display:none } }
+  .scan { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scan { animation: scan 32s ease-in-out infinite; }
+  }
+  @keyframes scan {
+    0%, 75% { opacity: 0; transform: translateX(0); }
+    77%, 85% { opacity: .18; }
+    87%, 100% { opacity: 0; transform: translateX(812px); }
+  }
 </style>'''
 
 
@@ -67,9 +75,8 @@ def render(calendar, mobile=False):
                 0 if n == 0 else 1 if n <= 2 else 2 if n <= 5 else 3 if n <= 10 else 4
             )
             body += f'<rect x="{x:.2f}" y="{y}" width="{min(12, spacing - 2):.2f}" height="12" rx="2" fill="{COLORS[level]}"><title>{escape(d["date"])}: {n} contributions</title></rect>'
-    if days and not mobile:
-        last_x = 89 + (len(days) - 1) * spacing
-        body += f'<rect class="motion" x="{last_x - 2:.2f}" y="195" width="{spacing:.2f}" height="108" rx="3" stroke="var(--body)" stroke-width="1.2" fill="none"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></rect>'
+    if days:
+        body += '<rect class="scan" x="89" y="196" width="30" height="106" rx="4" fill="var(--ink)"/>'
     if mobile:
         return f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225"><title>GitHub contributions</title>{STYLE}<rect width="400" height="225" rx="12" fill="var(--paper)"/>{body}</g></svg>'
     body += tx(

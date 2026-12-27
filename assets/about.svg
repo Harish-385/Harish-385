@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title">
-  <title id="title">Engineering approach</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="235" viewBox="0 0 1000 235" role="img" aria-labelledby="title">
+  <title id="title">About me</title>
   <style>
     svg { color: #090a0c; }
     .paper { fill: #f7f8fa; }
@@ -16,32 +16,16 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .bands { animation: drift 16s ease-in-out infinite alternate; }
-      .pulse { animation: travel 9s ease-in-out infinite alternate; }
-    }
-    @keyframes drift { to { transform: translateX(5%); } }
-    @keyframes travel { to { transform: translateX(80%); } }
   </style>
-  <clipPath id="bounds"><rect width="1000" height="330" rx="12"/></clipPath>
+  <clipPath id="bounds"><rect width="1000" height="235" rx="12"/></clipPath>
   <g clip-path="url(#bounds)">
-  <rect class="paper" width="1000" height="330"/>
+  <rect class="paper" width="1000" height="235"/>
   <path class="bands" stroke-width="24" d="M735 108L863 -20 M789 108L917 -20"/>
-  <text class="heading" x="42" y="68" font-size="44">Intelligence, engineered.</text>
-  <text class="body" x="42" y="112" font-size="23">I build software that turns data into decisions.</text>
-  <text class="body" x="42" y="154" font-size="18">B.Tech in AI &amp; Data Science · Ramco Institute of Technology · Class of 2027</text>
-  <text class="body" x="42" y="185" font-size="18">AI applications, predictive ML and full-stack systems.</text>
-  <path class="rule" d="M42 218h916"/>
-  <text class="label" x="42" y="258" font-size="14">DATA</text>
-  <text class="name" x="42" y="295" font-size="27">Ingest</text>
-  <path d="M182 272h65l-6 -6m6 6l-6 6" stroke="currentColor" fill="none"/>
-  <text class="label" x="293" y="258" font-size="14">RETRIEVE</text>
-  <text class="name" x="293" y="295" font-size="27">Context</text>
-  <path d="M433 272h65l-6 -6m6 6l-6 6" stroke="currentColor" fill="none"/>
-  <text class="label" x="544" y="258" font-size="14">REASON</text>
-  <text class="name" x="544" y="295" font-size="27">Models</text>
-  <path d="M684 272h65l-6 -6m6 6l-6 6" stroke="currentColor" fill="none"/>
-  <text class="label" x="795" y="258" font-size="14">DELIVER</text>
-  <text class="name" x="795" y="295" font-size="27">APIs &amp; UI</text>
+  <text class="heading" x="42" y="62" font-size="43">About me</text>
+  <text class="body" x="42" y="103" font-size="21">I'm Harish, an AI and Data Science undergraduate building intelligent applications,</text>
+  <text class="body" x="42" y="133" font-size="21">industrial prediction systems, and full-stack platforms. My interests span agentic AI,</text>
+  <text class="body" x="42" y="163" font-size="21">retrieval-augmented generation, and applied machine learning.</text>
+  <path class="rule" d="M42 178H958"/>
+  <text x="42" y="211" font-size="17">Ramco Institute of Technology · Class of 2027</text>
   </g>
 </svg>

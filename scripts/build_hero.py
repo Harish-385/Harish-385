@@ -32,22 +32,22 @@ STYLE = """
     .bands { stroke: #202327; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .bands { animation: drift 16s ease-in-out infinite alternate; }
+
     .frame { animation: draw 1.7s cubic-bezier(.2,.7,.2,1) both; }
     .accent { animation: draw 1.1s .35s cubic-bezier(.2,.7,.2,1) both; }
   }
 
   .gleam { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .gleam { animation: gleam 14s ease-in-out infinite; }
+    .gleam { animation: gleam 32s ease-in-out infinite; }
   }
   @keyframes gleam {
-    0%, 40%, 100% { opacity: 0; transform: translateX(-50%); }
-    45% { opacity: .09; }
-    69% { opacity: .09; }
-    76%, 99% { opacity: 0; transform: translateX(115%); }
+    0%, 6%, 100% { opacity: 0; transform: translateX(-50%); }
+    9% { opacity: .09; }
+    19% { opacity: .09; }
+    22%, 99% { opacity: 0; transform: translateX(115%); }
   }
-  @keyframes drift { to { transform: translateX(5%); } }
+
   @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
 """
 

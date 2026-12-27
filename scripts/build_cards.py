@@ -11,8 +11,8 @@ PROJECTS = [
         "learn2lead",
         "Industry",
         "Learn2Lead",
-        "Résumé feedback and AI interview practice.",
-        "Résumé feedback|and mock interviews",
+        "AI-powered career readiness and interview intelligence.",
+        "AI career prep and|interview practice",
     ),
     (
         "rit",
@@ -25,8 +25,8 @@ PROJECTS = [
         "mill",
         "Industry",
         "Raw Mill Control",
-        "Mill simulation with residue prediction and fuzzy logic.",
-        "Mill simulation and|residue prediction",
+        "Predictive industrial process control simulation.",
+        "Predictive process|control simulation",
     ),
     (
         "studymate",
@@ -65,6 +65,16 @@ PROJECTS = [
     ),
 ]
 
+TAGS = {
+    "learn2lead": ("React", "Django", "Multi-Agent AI"),
+    "rit": ("React", "Django", "PostgreSQL"),
+    "mill": ("Python", "XGBoost", "Fuzzy Logic"),
+    "studymate": ("FastAPI", "React", "LangChain"),
+    "bifacial": ("React", "FastAPI", "TypeScript"),
+    "certora": ("React", "Flask", "Ethereum"),
+    "toknix": ("Python", "FastAPI", "tiktoken"),
+}
+
 # Icons use a 24-unit grid.
 LINKS = [
     (
@@ -96,31 +106,27 @@ STYLE = """
     .sub { fill: #cbd0d6; }
     .edge { stroke: #42474e; }
   }
+  .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .shine { opacity: .095; animation: sweep 12s ease-in-out infinite both; }
-    .spark { animation: glint 12s ease-in-out infinite both; }
+    .project .shine { animation: sweep 32s ease-in-out infinite both; }
   }
   @keyframes sweep {
-    0% { transform: translateX(-50%); }
-    30%, 100% { transform: translateX(115%); }
-  }
-  @keyframes glint {
-    0%, 28%, 100% { transform: translate(0,0); }
-    21% { transform: translate(2px,-2px); }
+    0% { opacity: .13; transform: translateX(-50%); }
+    5.6%, 100% { opacity: .13; transform: translateX(145%); }
   }
 """
 
 
 def card(w, h, title, content, index, mobile):
     radius = 10 if mobile else 13
-    delay = index * 0.48
+    delay = 7 + index * 1.55
     arrow = 12 if mobile else 16
     inset = 16 if mobile else 27
     y = (h - arrow) / 2 if h < 100 else inset
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
   <title>{escape(title)}</title>
   <style>{STYLE}
-    .shine, .spark {{ animation-delay: {delay:.2f}s; }}
+    .project .shine {{ animation-delay: {delay:.2f}s; }}
   </style>
   <defs>
     <linearGradient id="light">
@@ -131,7 +137,7 @@ def card(w, h, title, content, index, mobile):
     <clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath>
   </defs>
   <rect class="paper" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{radius}"/>
-  <g clip-path="url(#frame)">
+  <g class="{"project" if h > 100 else "social"}" clip-path="url(#frame)">
     <g class="shine"><rect transform="skewX(-20)" x="0" width="{w * 0.42}" height="{h}" fill="url(#light)"/></g>
   </g>
   <g fill="currentColor">
@@ -145,8 +151,8 @@ def card(w, h, title, content, index, mobile):
 
 
 def project(row, index, mobile):
-    _, category, title, summary, short = row
-    w, h, x = (202, 146, 15) if mobile else (490, 148, 24)
+    key, category, title, summary, short = row
+    w, h, x = (202, 204, 15) if mobile else (490, 185, 24)
     lines = short.split("|") if mobile else [summary]
     copy = [
         f'<text x="{x}" y="{26 if mobile else 34}" font-size="{12 if mobile else 13}" font-weight="600" letter-spacing="1.4">{category.upper()}</text>',
@@ -155,8 +161,17 @@ def project(row, index, mobile):
     ]
     for i, line in enumerate(lines):
         copy.append(
-            f'<text class="sub" x="{x}" y="{104 + i * 21 if mobile else 125}" font-size="{15 if mobile else 17}">{escape(line)}</text>'
+            f'<text class="sub" x="{x}" y="{101 + i * 20 if mobile else 123}" font-size="{15 if mobile else 17}">{escape(line)}</text>'
         )
+    tags = TAGS.get(key, ("View on GitHub",))
+    left, top = x, 135 if mobile else 140
+    for i, tag in enumerate(tags):
+        if mobile and i == 2:
+            left, top = x, 164
+        width = len(tag) * (7 if mobile else 8) + 19
+        copy.append(f'<rect class="tag" x="{left}" y="{top}" width="{width}" height="24" rx="5"/>')
+        copy.append(f'<text x="{left + width / 2}" y="{top + 17}" font-size="{13 if mobile else 14}" text-anchor="middle">{tag}</text>')
+        left += width + 7
     return card(w, h, title, "\n    ".join(copy), index, mobile)
 
 

@@ -49,6 +49,21 @@ class ProfileTests(unittest.TestCase):
                         render_card(row, index, bool(suffix)),
                     )
 
+    def test_project_tags_and_timing(self):
+        from scripts.build_cards import PROJECTS, TAGS
+
+        for suffix in ["", "-mobile"]:
+            delays = []
+            for key, *_ in PROJECTS:
+                svg = ElementTree.parse(ROOT / "assets/cards" / f"{key}{suffix}.svg")
+                labels = [t.text for t in svg.findall(".//{*}text")]
+                for tag in TAGS.get(key, ()):
+                    self.assertIn(tag, labels)
+                style = svg.find("{*}style").text
+                delay = style.split(".project .shine { animation-delay: ")[1].split("s;")[0]
+                delays.append(float(delay))
+            self.assertEqual(delays, sorted(set(delays)))
+
     def test_streak_across_weeks(self):
         days = [
             {
