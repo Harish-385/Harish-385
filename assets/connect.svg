@@ -16,15 +16,32 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
+    .shine { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .shine { animation: sweep 4.5s ease-in-out .85s infinite both; }
+    }
+    @keyframes sweep {
+      0% { opacity: 0; transform: translateX(-45%); }
+      10%, 36% { opacity: .20; }
+      54%, 100% { opacity: 0; transform: translateX(145%); }
+    }
   </style>
-  <clipPath id="bounds"><rect width="1000" height="205" rx="12"/></clipPath>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".58" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bounds"><rect width="1000" height="205" rx="12"/></clipPath>
+  </defs>
   <g clip-path="url(#bounds)">
   <rect class="paper" width="1000" height="205"/>
+  <g class="shine"><rect transform="skewX(-20)" x="0" width="420" height="205" fill="url(#light)"/></g>
   <path class="bands" stroke-width="24" d="M658 240L928 -30 M720 240L990 -30"/>
 
 
   <text class="heading" x="42" y="68" font-size="44">Let’s connect</text>
-  <text class="body" x="42" y="111" font-size="21">Open to software engineering and AI opportunities.</text>
+  <text class="body" x="42" y="111" font-size="21">Open to AI and software engineering roles. Have a project idea? Send me an email.</text>
   <path class="rule" d="M42 143h916"/>
   <text class="label" x="42" y="178" font-size="14">HARISH S</text>
   <text class="label" x="783" y="178" font-size="14">TAMIL NADU, INDIA</text>

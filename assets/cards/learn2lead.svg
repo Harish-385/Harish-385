@@ -15,14 +15,15 @@
   }
   .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .project .shine { animation: sweep 32s ease-in-out infinite both; }
+    .project .shine, .social .shine { animation: sweep 4.5s ease-in-out infinite both; }
   }
   @keyframes sweep {
-    0% { opacity: .13; transform: translateX(-50%); }
-    5.6%, 100% { opacity: .13; transform: translateX(145%); }
+    0% { opacity: 0; transform: translateX(-45%); }
+    10%, 36% { opacity: .20; }
+    54%, 100% { opacity: 0; transform: translateX(145%); }
   }
 
-    .project .shine { animation-delay: 7.00s; }
+    .project .shine { animation-delay: 0.15s; }
   </style>
   <defs>
     <linearGradient id="light">
@@ -40,13 +41,14 @@
     <text x="24" y="34" font-size="13" font-weight="600" letter-spacing="1.4">INDUSTRY</text>
     <text class="title" x="23" y="78" font-size="34">Learn2Lead</text>
     <path class="edge" d="M24 95H466"/>
-    <text class="sub" x="24" y="123" font-size="17">AI-powered career readiness and interview intelligence.</text>
+    <text class="sub" x="24" y="123" font-size="17">Get résumé feedback and practice interviews with AI.</text>
     <rect class="tag" x="24" y="140" width="59" height="24" rx="5"/>
     <text x="53.5" y="157" font-size="14" text-anchor="middle">React</text>
     <rect class="tag" x="90" y="140" width="67" height="24" rx="5"/>
     <text x="123.5" y="157" font-size="14" text-anchor="middle">Django</text>
     <rect class="tag" x="164" y="140" width="131" height="24" rx="5"/>
     <text x="229.5" y="157" font-size="14" text-anchor="middle">Multi-Agent AI</text>
+    <text class="sub" text-anchor="end" x="435" y="34" font-size="12" letter-spacing=".8">LIVE</text>
   </g>
   <g transform="translate(447 27)">
     <path class="spark" d="M0 16L16 0M1 0H16V15" stroke="currentColor" stroke-width="1.6" fill="none"/>

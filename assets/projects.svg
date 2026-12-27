@@ -16,10 +16,27 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
+    .shine { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .shine { animation: sweep 4.5s ease-in-out .4s infinite both; }
+    }
+    @keyframes sweep {
+      0% { opacity: 0; transform: translateX(-45%); }
+      10%, 36% { opacity: .20; }
+      54%, 100% { opacity: 0; transform: translateX(145%); }
+    }
   </style>
-  <clipPath id="bounds"><rect width="1000" height="82" rx="12"/></clipPath>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".58" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bounds"><rect width="1000" height="82" rx="12"/></clipPath>
+  </defs>
   <g clip-path="url(#bounds)">
   <rect class="paper" width="1000" height="82"/>
+  <g class="shine"><rect transform="skewX(-20)" x="0" width="420" height="82" fill="url(#light)"/></g>
   <path class="bands" stroke-width="24" d="M735 108L863 -20 M789 108L917 -20"/>
   <text class="heading" x="32" y="55" font-size="40">Selected projects</text>
   </g>

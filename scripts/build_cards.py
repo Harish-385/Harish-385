@@ -11,7 +11,7 @@ PROJECTS = [
         "learn2lead",
         "Industry",
         "Learn2Lead",
-        "AI-powered career readiness and interview intelligence.",
+        "Get résumé feedback and practice interviews with AI.",
         "AI career prep and|interview practice",
     ),
     (
@@ -25,7 +25,7 @@ PROJECTS = [
         "mill",
         "Industry",
         "Raw Mill Control",
-        "Predictive industrial process control simulation.",
+        "Predict mill residue and simulate process controls.",
         "Predictive process|control simulation",
     ),
     (
@@ -44,14 +44,14 @@ PROJECTS = [
     ),
     (
         "certora",
-        "Other projects",
+        "Other",
         "Certora",
         "Issue and verify certificates on the blockchain.",
         "Blockchain certificate|verification",
     ),
     (
         "toknix",
-        "Other projects",
+        "Other",
         "Toknix",
         "Compare model costs and estimate token usage.",
         "Token estimates and|model pricing",
@@ -108,25 +108,28 @@ STYLE = """
   }
   .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .project .shine { animation: sweep 32s ease-in-out infinite both; }
+    .project .shine, .social .shine { animation: sweep 4.5s ease-in-out infinite both; }
   }
   @keyframes sweep {
-    0% { opacity: .13; transform: translateX(-50%); }
-    5.6%, 100% { opacity: .13; transform: translateX(145%); }
+    0% { opacity: 0; transform: translateX(-45%); }
+    10%, 36% { opacity: .20; }
+    54%, 100% { opacity: 0; transform: translateX(145%); }
   }
 """
 
 
 def card(w, h, title, content, index, mobile):
     radius = 10 if mobile else 13
-    delay = 7 + index * 1.55
+    is_project = h > 100
+    delay = (0.15 + index * 0.26) if is_project else (0.05 + index * 0.25)
+    kind = "project" if is_project else "social"
     arrow = 12 if mobile else 16
     inset = 16 if mobile else 27
     y = (h - arrow) / 2 if h < 100 else inset
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
   <title>{escape(title)}</title>
   <style>{STYLE}
-    .project .shine {{ animation-delay: {delay:.2f}s; }}
+    .{kind} .shine {{ animation-delay: {delay:.2f}s; }}
   </style>
   <defs>
     <linearGradient id="light">
@@ -169,9 +172,19 @@ def project(row, index, mobile):
         if mobile and i == 2:
             left, top = x, 164
         width = len(tag) * (7 if mobile else 8) + 19
-        copy.append(f'<rect class="tag" x="{left}" y="{top}" width="{width}" height="24" rx="5"/>')
-        copy.append(f'<text x="{left + width / 2}" y="{top + 17}" font-size="{13 if mobile else 14}" text-anchor="middle">{tag}</text>')
+        copy.append(
+            f'<rect class="tag" x="{left}" y="{top}" width="{width}" height="24" rx="5"/>'
+        )
+        copy.append(
+            f'<text x="{left + width / 2}" y="{top + 17}" font-size="{13 if mobile else 14}" text-anchor="middle">{tag}</text>'
+        )
         left += width + 7
+    destination = "REPO" if key in {"mill", "studymate"} else "LIVE"
+    if key != "repositories":
+        copy.append(
+            f'<text class="sub" text-anchor="end" x="{w - (36 if mobile else 55)}" '
+            f'y="{26 if mobile else 34}" font-size="{11 if mobile else 12}" letter-spacing=".8">{destination}</text>'
+        )
     return card(w, h, title, "\n    ".join(copy), index, mobile)
 
 

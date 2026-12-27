@@ -60,9 +60,51 @@ class ProfileTests(unittest.TestCase):
                 for tag in TAGS.get(key, ()):
                     self.assertIn(tag, labels)
                 style = svg.find("{*}style").text
-                delay = style.split(".project .shine { animation-delay: ")[1].split("s;")[0]
+                delay = style.split(".project .shine { animation-delay: ")[1].split(
+                    "s;"
+                )[0]
                 delays.append(float(delay))
             self.assertEqual(delays, sorted(set(delays)))
+            self.assertLess(delays[0], 1)
+            self.assertLess(delays[-1], 8)
+
+    def test_project_destinations(self):
+        expected = {
+            "learn2lead": "https://learn2lead.ramcoad.com/",
+            "rit": "https://ritrjpm.ac.in/",
+            "mill": "https://github.com/Harish-385/Mill_residue",
+            "studymate": "https://github.com/Harish-385/Studymate_AI",
+            "bifacial": "https://bifacial.vercel.app/",
+            "certora": "https://certora-ai.vercel.app/",
+            "toknix": "https://toknix-fr.vercel.app/",
+        }
+        markup = (ROOT / "README.md").read_text(encoding="utf8")
+        profile = ElementTree.fromstring(f"<main>{markup}</main>")
+        for key, url in expected.items():
+            with self.subTest(project=key):
+                image = profile.find(f".//a[@href='{url}']/picture/img")
+                self.assertIsNotNone(image)
+                self.assertEqual(image.get("src"), f"assets/cards/{key}.svg")
+                destination = "REPO" if "github.com/" in url else "LIVE"
+                svg = ElementTree.parse(ROOT / image.get("src"))
+                self.assertIn(destination, [t.text for t in svg.findall(".//{*}text")])
+
+    def test_self_contained_assets(self):
+        markup = (ROOT / "README.md").read_text(encoding="utf8")
+        profile = ElementTree.fromstring(f"<main>{markup}</main>")
+        for image in profile.iter("img"):
+            for suffix in [".svg", "-mobile.svg"]:
+                path = ROOT / image.get("src").replace(".svg", suffix)
+                with self.subTest(asset=path.name):
+                    source = path.read_text(encoding="utf8")
+                    self.assertIn("prefers-color-scheme", source)
+                    if "animation:" in source:
+                        self.assertIn("prefers-reduced-motion", source)
+                        self.assertNotIn("32s ", source)
+                    for node in ElementTree.fromstring(source).iter():
+                        for attr, value in node.attrib.items():
+                            if attr.endswith("href"):
+                                self.assertTrue(value.startswith(("#", "data:image/")))
 
     def test_streak_across_weeks(self):
         days = [

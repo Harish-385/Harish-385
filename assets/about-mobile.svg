@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="276" viewBox="0 0 400 276" role="img" aria-labelledby="title">
-  <title id="title">About me</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="536" viewBox="0 0 400 536" role="img" aria-labelledby="title">
+  <title id="title">About me and internships</title>
   <style>
     svg { color: #090a0c; }
     .paper { fill: #f7f8fa; }
@@ -16,19 +16,48 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
+    .shine { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .shine { animation: sweep 4.5s ease-in-out .25s infinite both; }
+    }
+    @keyframes sweep {
+      0% { opacity: 0; transform: translateX(-45%); }
+      10%, 36% { opacity: .20; }
+      54%, 100% { opacity: 0; transform: translateX(145%); }
+    }
   </style>
-  <clipPath id="bounds"><rect width="400" height="276" rx="12"/></clipPath>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".58" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bounds"><rect width="400" height="536" rx="12"/></clipPath>
+  </defs>
   <g clip-path="url(#bounds)">
-  <rect class="paper" width="400" height="276"/>
-  <path class="bands" stroke-width="11" d="M302 58L380 -20 M329 58L407 -20"/>
-  <text class="heading" x="22" y="43" font-size="28">About me</text>
-  <text class="body" x="22" y="78" font-size="16">I'm Harish, an AI and Data Science</text>
-  <text class="body" x="22" y="102" font-size="16">undergraduate building intelligent applications,</text>
-  <text class="body" x="22" y="126" font-size="16">industrial prediction systems, and full-stack</text>
-  <text class="body" x="22" y="150" font-size="16">platforms. My interests span agentic AI,</text>
-  <text class="body" x="22" y="174" font-size="16">retrieval-augmented generation, and applied</text>
-  <text class="body" x="22" y="198" font-size="16">machine learning.</text>
-  <path class="rule" d="M22 219H378"/>
-  <text x="22" y="252" font-size="14">Ramco Institute of Technology · Class of 2027</text>
+  <rect class="paper" width="400" height="536"/>
+  <g class="shine"><rect transform="skewX(-20)" x="0" width="168" height="536" fill="url(#light)"/></g>
+
+  <text class="heading" x="22" y="43" font-size="29">About me</text>
+  <text class="body" x="22" y="76" font-size="16">I'm Harish, an AI and Data Science</text>
+  <text class="body" x="22" y="99" font-size="16">undergraduate. I build AI tools for students</text>
+  <text class="body" x="22" y="122" font-size="16">and prediction systems for industry.</text>
+  <text class="school" x="22" y="154" font-size="14">Ramco Institute of Technology · Class of 2027</text>
+  <text class="label" x="22" y="196" font-size="13">INTERNSHIPS</text>
+  <path class="rule" d="M22 211H378"/>
+  <text class="heading" x="22" y="235" font-size="21">Ramco Cements</text>
+  <text class="school" x="22" y="255" font-size="14">Machine Learning Intern</text>
+  <text class="body" x="22" y="278" font-size="15">Trained an XGBoost model to predict mill residue</text>
+  <text class="body" x="22" y="297" font-size="15">from more than 10,000 sensor records.</text>
+  <path class="rule" d="M22 315H378"/>
+  <text class="heading" x="22" y="339" font-size="21">Elewayte</text>
+  <text class="school" x="22" y="359" font-size="14">Data Science Intern</text>
+  <text class="body" x="22" y="382" font-size="15">Checked datasets for outliers and built</text>
+  <text class="body" x="22" y="401" font-size="15">Power BI dashboards to explain the findings.</text>
+  <path class="rule" d="M22 419H378"/>
+  <text class="heading" x="22" y="443" font-size="21">InternPe</text>
+  <text class="school" x="22" y="463" font-size="14">Python Development Intern</text>
+  <text class="body" x="22" y="486" font-size="15">Built Python applications with reusable modules,</text>
+  <text class="body" x="22" y="505" font-size="15">file handling and error recovery.</text>
   </g>
 </svg>

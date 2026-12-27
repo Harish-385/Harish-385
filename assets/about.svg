@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="235" viewBox="0 0 1000 235" role="img" aria-labelledby="title">
-  <title id="title">About me</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="409" viewBox="0 0 1000 409" role="img" aria-labelledby="title">
+  <title id="title">About me and internships</title>
   <style>
     svg { color: #090a0c; }
     .paper { fill: #f7f8fa; }
@@ -16,16 +16,44 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
+    .shine { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .shine { animation: sweep 4.5s ease-in-out .25s infinite both; }
+    }
+    @keyframes sweep {
+      0% { opacity: 0; transform: translateX(-45%); }
+      10%, 36% { opacity: .20; }
+      54%, 100% { opacity: 0; transform: translateX(145%); }
+    }
   </style>
-  <clipPath id="bounds"><rect width="1000" height="235" rx="12"/></clipPath>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".58" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bounds"><rect width="1000" height="409" rx="12"/></clipPath>
+  </defs>
   <g clip-path="url(#bounds)">
-  <rect class="paper" width="1000" height="235"/>
-  <path class="bands" stroke-width="24" d="M735 108L863 -20 M789 108L917 -20"/>
-  <text class="heading" x="42" y="62" font-size="43">About me</text>
-  <text class="body" x="42" y="103" font-size="21">I'm Harish, an AI and Data Science undergraduate building intelligent applications,</text>
-  <text class="body" x="42" y="133" font-size="21">industrial prediction systems, and full-stack platforms. My interests span agentic AI,</text>
-  <text class="body" x="42" y="163" font-size="21">retrieval-augmented generation, and applied machine learning.</text>
-  <path class="rule" d="M42 178H958"/>
-  <text x="42" y="211" font-size="17">Ramco Institute of Technology · Class of 2027</text>
+  <rect class="paper" width="1000" height="409"/>
+  <g class="shine"><rect transform="skewX(-20)" x="0" width="420" height="409" fill="url(#light)"/></g>
+
+  <text class="heading" x="42" y="58" font-size="42">About me</text>
+  <text class="body" x="42" y="96" font-size="21">I'm Harish, an AI and Data Science undergraduate. I build AI tools for students</text>
+  <text class="body" x="42" y="125" font-size="21">and prediction systems for industry.</text>
+  <text class="school" x="42" y="158" font-size="17">Ramco Institute of Technology · Class of 2027</text>
+  <text class="label" x="42" y="201" font-size="14">INTERNSHIPS</text>
+  <path class="rule" d="M42 215H958"/>
+  <text class="heading" x="42" y="250" font-size="24">Ramco Cements</text>
+  <text class="school" x="285" y="240" font-size="16">Machine Learning Intern</text>
+  <text class="body" x="285" y="262" font-size="16">Trained an XGBoost model to predict mill residue from more than 10,000 sensor records.</text>
+  <path class="rule" d="M42 276H958"/>
+  <text class="heading" x="42" y="311" font-size="24">Elewayte</text>
+  <text class="school" x="285" y="301" font-size="16">Data Science Intern</text>
+  <text class="body" x="285" y="323" font-size="16">Checked datasets for outliers and built Power BI dashboards to explain the findings.</text>
+  <path class="rule" d="M42 337H958"/>
+  <text class="heading" x="42" y="372" font-size="24">InternPe</text>
+  <text class="school" x="285" y="362" font-size="16">Python Development Intern</text>
+  <text class="body" x="285" y="384" font-size="16">Built Python applications with reusable modules, file handling and error recovery.</text>
   </g>
 </svg>

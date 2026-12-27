@@ -15,14 +15,15 @@
   }
   .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .project .shine { animation: sweep 32s ease-in-out infinite both; }
+    .project .shine, .social .shine { animation: sweep 4.5s ease-in-out infinite both; }
   }
   @keyframes sweep {
-    0% { opacity: .13; transform: translateX(-50%); }
-    5.6%, 100% { opacity: .13; transform: translateX(145%); }
+    0% { opacity: 0; transform: translateX(-45%); }
+    10%, 36% { opacity: .20; }
+    54%, 100% { opacity: 0; transform: translateX(145%); }
   }
 
-    .project .shine { animation-delay: 13.20s; }
+    .project .shine { animation-delay: 1.19s; }
   </style>
   <defs>
     <linearGradient id="light">
@@ -47,6 +48,7 @@
     <text x="127.5" y="157" font-size="14" text-anchor="middle">FastAPI</text>
     <rect class="tag" x="172" y="140" width="99" height="24" rx="5"/>
     <text x="221.5" y="157" font-size="14" text-anchor="middle">TypeScript</text>
+    <text class="sub" text-anchor="end" x="435" y="34" font-size="12" letter-spacing=".8">LIVE</text>
   </g>
   <g transform="translate(447 27)">
     <path class="spark" d="M0 16L16 0M1 0H16V15" stroke="currentColor" stroke-width="1.6" fill="none"/>

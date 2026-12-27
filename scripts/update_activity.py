@@ -10,26 +10,34 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "activity.svg"
 COLORS = [f"var(--day{i})" for i in range(5)]
-STYLE = '''<style>
+STYLE = """<style>
   svg { --paper:#f7f8fa; --ink:#090a0c; --body:#373b41;
         --day0:#e2e5e9; --day1:#a2a7ae; --day2:#72777e; --day3:#41454a; --day4:#090a0c; }
   @media (prefers-color-scheme: dark) {
     svg { --paper:#141619; --ink:#fafafa; --body:#ced1d5;
           --day0:#2b2e33; --day1:#61656b; --day2:#94989e; --day3:#c6c9cd; --day4:#fff; }
   }
-  .scan { opacity: 0; }
+  .scan, .shine { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .scan { animation: scan 32s ease-in-out infinite; }
+    .scan { animation: scan 5s ease-in-out infinite; }
+    .shine { animation: sweep 4.5s ease-in-out .6s infinite both; }
   }
   @keyframes scan {
-    0%, 75% { opacity: 0; transform: translateX(0); }
-    77%, 85% { opacity: .18; }
-    87%, 100% { opacity: 0; transform: translateX(812px); }
+    0% { opacity: 0; transform: translateX(0); }
+    12%, 45% { opacity: .22; }
+    62%, 100% { opacity: 0; transform: translateX(812px); }
   }
-</style>'''
+  @keyframes sweep {
+    0% { opacity: 0; transform: translateX(-45%); }
+    10%, 36% { opacity: .18; }
+    54%, 100% { opacity: 0; transform: translateX(145%); }
+  }
+</style>"""
 
 
-def tx(x, y, value, size=16, color="var(--ink)", weight="400", font="Arial, sans-serif"):
+def tx(
+    x, y, value, size=16, color="var(--ink)", weight="400", font="Arial, sans-serif"
+):
     return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>'
 
 
@@ -78,7 +86,15 @@ def render(calendar, mobile=False):
     if days:
         body += '<rect class="scan" x="89" y="196" width="30" height="106" rx="4" fill="var(--ink)"/>'
     if mobile:
-        return f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225"><title>GitHub contributions</title>{STYLE}<rect width="400" height="225" rx="12" fill="var(--paper)"/>{body}</g></svg>'
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225">'
+            f'<title>GitHub contributions</title>{STYLE}'
+            f'<defs><linearGradient id="light"><stop stop-color="var(--ink)" stop-opacity="0"/><stop offset=".55" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--ink)" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="bounds"><rect width="400" height="225" rx="12"/></clipPath></defs>'
+            f'<g clip-path="url(#bounds)"><rect width="400" height="225" rx="12" fill="var(--paper)"/>'
+            f'<g class="shine"><rect transform="skewX(-20)" x="0" width="168" height="225" fill="url(#light)"/></g>'
+            f'{body}</g></g></svg>'
+        )
     body += tx(
         42,
         338,
@@ -91,7 +107,14 @@ def render(calendar, mobile=False):
         body += f'<rect x="{828 + i * 15}" y="328" width="12" height="12" rx="2" fill="{c}"/>'
     body += tx(911, 338, "More", 11, "var(--body)")
     h = 369
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub contribution calendar">{STYLE}<rect x=".5" y=".5" width="999" height="{h - 1}" rx="13" fill="var(--paper)"/>{body}</svg>'
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub contribution calendar">{STYLE}'
+        f'<defs><linearGradient id="light"><stop stop-color="var(--ink)" stop-opacity="0"/><stop offset=".55" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--ink)" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="bounds"><rect width="1000" height="{h}" rx="13"/></clipPath></defs>'
+        f'<g clip-path="url(#bounds)"><rect x=".5" y=".5" width="999" height="{h - 1}" rx="13" fill="var(--paper)"/>'
+        f'<g class="shine"><rect transform="skewX(-20)" x="0" width="420" height="{h}" fill="url(#light)"/></g>'
+        f'{body}</g></svg>'
+    )
 
 
 def fetch():

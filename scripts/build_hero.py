@@ -33,19 +33,18 @@ STYLE = """
   }
   @media (prefers-reduced-motion: no-preference) {
 
-    .frame { animation: draw 1.7s cubic-bezier(.2,.7,.2,1) both; }
-    .accent { animation: draw 1.1s .35s cubic-bezier(.2,.7,.2,1) both; }
+    .frame { animation: draw .95s cubic-bezier(.2,.7,.2,1) both; }
+    .accent { animation: draw .65s .2s cubic-bezier(.2,.7,.2,1) both; }
   }
 
   .gleam { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .gleam { animation: gleam 32s ease-in-out infinite; }
+    .gleam { animation: gleam 4.5s ease-in-out infinite both; }
   }
   @keyframes gleam {
-    0%, 6%, 100% { opacity: 0; transform: translateX(-50%); }
-    9% { opacity: .09; }
-    19% { opacity: .09; }
-    22%, 99% { opacity: 0; transform: translateX(115%); }
+    0% { opacity: 0; transform: translateX(-42%); }
+    10%, 34% { opacity: .18; }
+    50%, 100% { opacity: 0; transform: translateX(118%); }
   }
 
   @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
@@ -103,7 +102,7 @@ def build(mobile=False):
   </linearGradient>
   <g class="gleam"><rect width="35%" height="100%" transform="skewX(-24)" fill="url(#glow)"/></g>
 {layout}
-  <image x="{x}" y="{y}" width="{size}" height="{height-y}" preserveAspectRatio="xMidYMax meet"
+  <image x="{x}" y="{y}" width="{size}" height="{height - y}" preserveAspectRatio="xMidYMax meet"
          xlink:href="data:image/webp;base64,{portrait}"/>
   </g>
 </svg>

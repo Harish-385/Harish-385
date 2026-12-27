@@ -15,3 +15,9 @@ The workflow uses the repository owner and the built-in GitHub token. It needs p
 - To rebuild both headers from the original AI-rendered portrait, install Pillow with `python -m pip install Pillow` and run `python scripts/build_hero.py`. The headers embed compressed WebP copies. Both use the viewer’s color scheme and show a static frame when reduced motion is enabled.
 - Run `python -m unittest discover -s tests` from the repository root. The checks run offline with the Python standard library.
 - To refresh locally, set GITHUB_TOKEN in your environment and run `python scripts/update_activity.py`. GITHUB_LOGIN defaults to Harish-385.
+
+## Profile checks
+
+The read-only Check profile workflow runs on pull requests and pushes to main. It checks image markup, generated card consistency, project destinations, motion settings and calendar calculations offline. If you intentionally change a project URL, update its expected destination in tests/test_profile.py.
+
+The internship summaries come from [the public portfolio](https://github.com/Harish-385/portfolio_new/blob/HEAD/src/data/portfolioData.js). The course card links to the issuer record encoded in the FutureSkills Prime certificate. Keep that URL intact when updating the card.
