@@ -108,12 +108,12 @@ STYLE = """
   }
   .tag { fill: currentColor; opacity: .075; }
   @media (prefers-reduced-motion: no-preference) {
-    .project .shine, .social .shine { animation: sweep 4.5s ease-in-out infinite both; }
+    .project .shine, .social .shine { animation: sweep 7s ease-in-out infinite both; }
   }
   @keyframes sweep {
     0% { opacity: 0; transform: translateX(-45%); }
-    10%, 36% { opacity: .20; }
-    54%, 100% { opacity: 0; transform: translateX(145%); }
+    12%, 42% { opacity: .20; }
+    60%, 100% { opacity: 0; transform: translateX(145%); }
   }
 """
 
@@ -121,7 +121,7 @@ STYLE = """
 def card(w, h, title, content, index, mobile):
     radius = 10 if mobile else 13
     is_project = h > 100
-    delay = (0.15 + index * 0.26) if is_project else (0.05 + index * 0.25)
+    delay = (0.15 + index * 0.34) if is_project else (0.05 + index * 0.30)
     kind = "project" if is_project else "social"
     arrow = 12 if mobile else 16
     inset = 16 if mobile else 27

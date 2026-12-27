@@ -39,12 +39,12 @@ STYLE = """
 
   .gleam { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .gleam { animation: gleam 4.5s ease-in-out infinite both; }
+    .gleam { animation: gleam 7s ease-in-out infinite both; }
   }
   @keyframes gleam {
     0% { opacity: 0; transform: translateX(-42%); }
-    10%, 34% { opacity: .18; }
-    50%, 100% { opacity: 0; transform: translateX(118%); }
+    12%, 40% { opacity: .18; }
+    58%, 100% { opacity: 0; transform: translateX(118%); }
   }
 
   @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
