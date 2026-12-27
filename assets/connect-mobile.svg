@@ -17,13 +17,25 @@
       .bands { stroke: #202327; }
     }
     .shine { opacity: 0; }
+    .beacon-core { fill: currentColor; opacity: .9; }
+    .beacon-ring { fill: none; stroke: currentColor; stroke-width: 1.4; opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
       .shine { animation: sweep 7s ease-in-out 1.15s infinite both; }
+      .beacon-core { animation: beacon 2.6s ease-in-out infinite; }
+      .beacon-ring { animation: ripple 2.6s ease-out infinite; }
     }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
       12%, 42% { opacity: .20; }
       60%, 100% { opacity: 0; transform: translateX(145%); }
+    }
+    @keyframes beacon {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+    @keyframes ripple {
+      0% { opacity: .55; transform: scale(1); }
+      70%, 100% { opacity: 0; transform: scale(2.6); }
     }
   </style>
   <defs>
@@ -41,6 +53,11 @@
 
 
   <text class="heading" x="22" y="43" font-size="26">Let’s connect</text>
+  <g transform="translate(290 35)">
+    <circle class="beacon-ring" cx="0" cy="0" r="3.5"/>
+    <circle class="beacon-core" cx="0" cy="0" r="3.5"/>
+  </g>
+  <text class="label" x="378" y="39" font-size="11" text-anchor="end">AVAILABLE</text>
   <text class="body" x="22" y="78" font-size="17">Open to AI and software engineering roles.</text>
   <text class="body" x="22" y="105" font-size="16">Have a project idea? Send me an email.</text>
   <text class="label" x="22" y="145" font-size="13">HARISH S   /   TAMIL NADU, INDIA</text>

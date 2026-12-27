@@ -16,15 +16,17 @@
       .rule { stroke: #44484d; }
       .bands { stroke: #202327; }
     }
-    .shine { opacity: 0; }
+    .shine, .highlight { opacity: 0; fill: currentColor; }
     @media (prefers-reduced-motion: no-preference) {
       .shine { animation: sweep 7s ease-in-out .35s infinite both; }
+      .highlight { animation: focus 7.5s ease-in-out infinite both; }
     }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
       12%, 42% { opacity: .20; }
       60%, 100% { opacity: 0; transform: translateX(145%); }
     }
+    @keyframes focus { 0%, 28%, 100% { opacity: 0; } 14% { opacity: .09; } }
   </style>
   <defs>
     <linearGradient id="light">
@@ -37,6 +39,9 @@
   <g clip-path="url(#bounds)">
   <rect class="paper" width="400" height="536"/>
   <g class="shine"><rect transform="skewX(-20)" x="0" width="168" height="536" fill="url(#light)"/></g>
+  <rect class="highlight" x="12" y="215" width="376" height="96" rx="7" style="animation-delay:0.4s"/>
+  <rect class="highlight" x="12" y="319" width="376" height="96" rx="7" style="animation-delay:1.6s"/>
+  <rect class="highlight" x="12" y="423" width="376" height="96" rx="7" style="animation-delay:2.8s"/>
 
   <text class="heading" x="22" y="43" font-size="29">About me</text>
   <text class="body" x="22" y="76" font-size="16">I'm Harish, an AI and Data Science</text>

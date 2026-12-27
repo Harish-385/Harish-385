@@ -107,13 +107,24 @@ STYLE = """
     .edge { stroke: #42474e; }
   }
   .tag { fill: currentColor; opacity: .075; }
+  .live-dot { opacity: .85; }
   @media (prefers-reduced-motion: no-preference) {
     .project .shine, .social .shine { animation: sweep 7s ease-in-out infinite both; }
+    .spark { animation: nudge 7s ease-in-out infinite both; }
+    .live-dot { animation: pulse 2.8s ease-in-out infinite; }
   }
   @keyframes sweep {
     0% { opacity: 0; transform: translateX(-45%); }
     12%, 42% { opacity: .20; }
     60%, 100% { opacity: 0; transform: translateX(145%); }
+  }
+  @keyframes nudge {
+    0%, 24%, 56%, 100% { transform: translate(0, 0); }
+    38% { transform: translate(2.5px, -2.5px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: .30; }
+    50% { opacity: .95; }
   }
 """
 
@@ -130,6 +141,7 @@ def card(w, h, title, content, index, mobile):
   <title>{escape(title)}</title>
   <style>{STYLE}
     .{kind} .shine {{ animation-delay: {delay:.2f}s; }}
+    .spark {{ animation-delay: {delay:.2f}s; }}
   </style>
   <defs>
     <linearGradient id="light">
@@ -181,6 +193,11 @@ def project(row, index, mobile):
         left += width + 7
     destination = "REPO" if key in {"mill", "studymate"} else "LIVE"
     if key != "repositories":
+        if destination == "LIVE":
+            cx = w - (72 if mobile else 92)
+            cy = 22 if mobile else 30
+            r = 2.5 if mobile else 3
+            copy.append(f'<circle class="live-dot" cx="{cx}" cy="{cy}" r="{r}"/>')
         copy.append(
             f'<text class="sub" text-anchor="end" x="{w - (36 if mobile else 55)}" '
             f'y="{26 if mobile else 34}" font-size="{11 if mobile else 12}" letter-spacing=".8">{destination}</text>'

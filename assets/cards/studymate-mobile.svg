@@ -14,16 +14,28 @@
     .edge { stroke: #42474e; }
   }
   .tag { fill: currentColor; opacity: .075; }
+  .live-dot { opacity: .85; }
   @media (prefers-reduced-motion: no-preference) {
     .project .shine, .social .shine { animation: sweep 7s ease-in-out infinite both; }
+    .spark { animation: nudge 7s ease-in-out infinite both; }
+    .live-dot { animation: pulse 2.8s ease-in-out infinite; }
   }
   @keyframes sweep {
     0% { opacity: 0; transform: translateX(-45%); }
     12%, 42% { opacity: .20; }
     60%, 100% { opacity: 0; transform: translateX(145%); }
   }
+  @keyframes nudge {
+    0%, 24%, 56%, 100% { transform: translate(0, 0); }
+    38% { transform: translate(2.5px, -2.5px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: .30; }
+    50% { opacity: .95; }
+  }
 
     .project .shine { animation-delay: 1.17s; }
+    .spark { animation-delay: 1.17s; }
   </style>
   <defs>
     <linearGradient id="light">

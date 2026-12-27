@@ -17,13 +17,25 @@
       .bands { stroke: #202327; }
     }
     .shine { opacity: 0; }
+    .beacon-core { fill: currentColor; opacity: .9; }
+    .beacon-ring { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
       .shine { animation: sweep 7s ease-in-out 1.15s infinite both; }
+      .beacon-core { animation: beacon 2.6s ease-in-out infinite; }
+      .beacon-ring { animation: ripple 2.6s ease-out infinite; }
     }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
       12%, 42% { opacity: .20; }
       60%, 100% { opacity: 0; transform: translateX(145%); }
+    }
+    @keyframes beacon {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+    @keyframes ripple {
+      0% { opacity: .55; transform: scale(1); }
+      70%, 100% { opacity: 0; transform: scale(2.6); }
     }
   </style>
   <defs>
@@ -41,6 +53,11 @@
 
 
   <text class="heading" x="42" y="68" font-size="44">Let’s connect</text>
+  <g transform="translate(852 51)">
+    <circle class="beacon-ring" cx="0" cy="0" r="4.5"/>
+    <circle class="beacon-core" cx="0" cy="0" r="4.5"/>
+  </g>
+  <text class="label" x="958" y="56" font-size="13" text-anchor="end">AVAILABLE</text>
   <text class="body" x="42" y="111" font-size="21">Open to AI and software engineering roles. Have a project idea? Send me an email.</text>
   <path class="rule" d="M42 143h916"/>
   <text class="label" x="42" y="178" font-size="14">HARISH S</text>
