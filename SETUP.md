@@ -10,6 +10,7 @@ The workflow uses the repository owner and the built-in GitHub token. It needs p
 
 ## Local changes
 
+- Edit card text in `scripts/build_cards.py` and run `python scripts/build_cards.py`. Keep the associated links and alternative text in README.md and preview.html in sync.
 - Edit static sections in both the desktop and mobile SVGs in assets/.
 - To rebuild both headers from the original AI-rendered portrait, install Pillow with `python -m pip install Pillow` and run `python scripts/build_hero.py`. The headers embed compressed WebP copies. Both use the viewer’s color scheme and show a static frame when reduced motion is enabled.
 - Run `python -m unittest discover -s tests` from the repository root. The checks run offline with the Python standard library.

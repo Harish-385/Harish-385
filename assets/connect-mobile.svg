@@ -22,11 +22,28 @@
     }
     @keyframes drift { to { transform: translateX(5%); } }
     @keyframes travel { to { transform: translateX(80%); } }
+
+  .gleam { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gleam { animation: gleam 14s ease-in-out infinite; }
+  }
+  @keyframes gleam {
+    0%, 40%, 100% { opacity: 0; transform: translateX(-50%); }
+    45% { opacity: .09; }
+    69% { opacity: .09; }
+    76%, 99% { opacity: 0; transform: translateX(115%); }
+  }
   </style>
   <clipPath id="bounds"><rect width="400" height="148" rx="12"/></clipPath>
   <g clip-path="url(#bounds)">
   <rect class="paper" width="400" height="148"/>
   <path class="bands" stroke-width="11" d="M302 58L380 -20 M329 58L407 -20"/>
+  <linearGradient id="glow">
+    <stop stop-color="currentColor" stop-opacity="0"/>
+    <stop offset=".55" stop-color="currentColor"/>
+    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient>
+  <g class="gleam"><rect width="35%" height="100%" transform="skewX(-24)" fill="url(#glow)"/></g>
   <text class="heading" x="22" y="43" font-size="26">Let’s turn ideas into systems.</text>
   <text class="body" x="22" y="78" font-size="17">Open to software engineering and AI roles.</text>
   <text class="label" x="22" y="117" font-size="13">HARISH S   /   TAMIL NADU, INDIA</text>

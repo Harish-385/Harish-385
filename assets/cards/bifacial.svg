@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="148" viewBox="0 0 490 148" role="img">
+  <title>Bifacial PV</title>
+  <style>
+  svg { color: #101114; font-family: Arial, Helvetica, sans-serif; }
+  .paper { fill: #f7f8fa; stroke: #d9dce1; }
+  .sub { fill: #444950; }
+  .title { font-family: "Times New Roman", Times, serif; }
+  .edge { stroke: #c6cbd1; }
+  .shine { opacity: 0; }
+  @media (prefers-color-scheme: dark) {
+    svg { color: #fafafa; }
+    .paper { fill: #141619; stroke: #33373d; }
+    .sub { fill: #cbd0d6; }
+    .edge { stroke: #42474e; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shine { opacity: .095; animation: sweep 12s ease-in-out infinite both; }
+    .spark { animation: glint 12s ease-in-out infinite both; }
+  }
+  @keyframes sweep {
+    0% { transform: translateX(-50%); }
+    30%, 100% { transform: translateX(115%); }
+  }
+  @keyframes glint {
+    0%, 28%, 100% { transform: translate(0,0); }
+    21% { transform: translate(2px,-2px); }
+  }
+
+    .shine, .spark { animation-delay: 1.92s; }
+  </style>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".58" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="490" height="148" rx="13"/></clipPath>
+  </defs>
+  <rect class="paper" x=".5" y=".5" width="489" height="147" rx="13"/>
+  <g clip-path="url(#frame)">
+    <g class="shine"><rect transform="skewX(-20)" x="0" width="205.79999999999998" height="148" fill="url(#light)"/></g>
+  </g>
+  <g fill="currentColor">
+    <text x="24" y="34" font-size="13" font-weight="600" letter-spacing="1.4">RESEARCH</text>
+    <text class="title" x="23" y="78" font-size="34">Bifacial PV</text>
+    <path class="edge" d="M24 95H466"/>
+    <text class="sub" x="24" y="125" font-size="17">Estimate solar panel losses from sensor readings.</text>
+  </g>
+  <g transform="translate(447 27)">
+    <path class="spark" d="M0 16L16 0M1 0H16V15" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  </g>
+</svg>

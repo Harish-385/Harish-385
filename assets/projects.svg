@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="812" viewBox="0 0 1000 812" role="img" aria-labelledby="title">
-  <title id="title">Industry projects, RAG, research and other projects</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="82" viewBox="0 0 1000 82" role="img" aria-labelledby="title">
+  <title id="title">Selected projects</title>
   <style>
     svg { color: #090a0c; }
     .paper { fill: #f7f8fa; }
@@ -23,34 +23,10 @@
     @keyframes drift { to { transform: translateX(5%); } }
     @keyframes travel { to { transform: translateX(80%); } }
   </style>
-  <clipPath id="bounds"><rect width="1000" height="812" rx="12"/></clipPath>
+  <clipPath id="bounds"><rect width="1000" height="82" rx="12"/></clipPath>
   <g clip-path="url(#bounds)">
-  <rect class="paper" width="1000" height="812"/>
+  <rect class="paper" width="1000" height="82"/>
   <path class="bands" stroke-width="24" d="M735 108L863 -20 M789 108L917 -20"/>
-  <text class="heading" x="42" y="68" font-size="44">Industry projects</text>
-  <path class="rule" d="M42 99h916"/>
-  <text class="name" x="42" y="146" font-size="30">Learn2Lead</text>
-  <text class="body" x="300" y="143" font-size="18">Analyze résumés and practice interviews with AI feedback for campus placements.</text>
-  <path class="rule" d="M42 176h916"/>
-  <text class="name" x="42" y="223" font-size="30">RIT Website</text>
-  <text class="body" x="300" y="220" font-size="18">A campus portal for students and faculty at Ramco Institute of Technology.</text>
-  <path class="rule" d="M42 253h916"/>
-  <text class="name" x="42" y="300" font-size="30">Raw Mill Control</text>
-  <text class="body" x="300" y="297" font-size="18">Simulate mill operation using residue predictions and fuzzy logic.</text>
-  <text class="label" x="42" y="378" font-size="16">RAG</text>
-  <path class="rule" d="M42 394h916"/>
-  <text class="name" x="42" y="438" font-size="27">StudyMate AI</text>
-  <text class="body" x="300" y="435" font-size="18">Answer questions using passages retrieved from study materials.</text>
-  <text class="label" x="42" y="512" font-size="16">RESEARCH</text>
-  <path class="rule" d="M42 528h916"/>
-  <text class="name" x="42" y="572" font-size="27">Bifacial PV</text>
-  <text class="body" x="300" y="569" font-size="18">Estimate energy losses in bifacial solar panels using sensor data.</text>
-  <text class="label" x="42" y="646" font-size="16">OTHER PROJECTS</text>
-  <path class="rule" d="M42 662h916"/>
-  <text class="name" x="42" y="706" font-size="27">Certora</text>
-  <text class="body" x="300" y="703" font-size="18">Issue and verify digital certificates using blockchain records.</text>
-  <path class="rule" d="M42 732h916"/>
-  <text class="name" x="42" y="776" font-size="27">Toknix</text>
-  <text class="body" x="300" y="773" font-size="18">Estimate token usage and compare costs across language models.</text>
+  <text class="heading" x="32" y="55" font-size="40">Selected projects</text>
   </g>
 </svg>

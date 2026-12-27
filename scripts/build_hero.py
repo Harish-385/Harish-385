@@ -36,6 +36,17 @@ STYLE = """
     .frame { animation: draw 1.7s cubic-bezier(.2,.7,.2,1) both; }
     .accent { animation: draw 1.1s .35s cubic-bezier(.2,.7,.2,1) both; }
   }
+
+  .gleam { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gleam { animation: gleam 14s ease-in-out infinite; }
+  }
+  @keyframes gleam {
+    0%, 40%, 100% { opacity: 0; transform: translateX(-50%); }
+    45% { opacity: .09; }
+    69% { opacity: .09; }
+    76%, 99% { opacity: 0; transform: translateX(115%); }
+  }
   @keyframes drift { to { transform: translateX(5%); } }
   @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
 """
@@ -85,6 +96,12 @@ def build(mobile=False):
   <clipPath id="bounds"><rect width="{width}" height="{height}" rx="12"/></clipPath>
   <g clip-path="url(#bounds)">
   <rect class="paper" width="{width}" height="{height}"/>
+  <linearGradient id="glow">
+    <stop stop-color="currentColor" stop-opacity="0"/>
+    <stop offset=".55" stop-color="currentColor"/>
+    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient>
+  <g class="gleam"><rect width="35%" height="100%" transform="skewX(-24)" fill="url(#glow)"/></g>
 {layout}
   <image x="{x}" y="{y}" width="{size}" height="{height-y}" preserveAspectRatio="xMidYMax meet"
          xlink:href="data:image/webp;base64,{portrait}"/>

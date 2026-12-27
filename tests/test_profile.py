@@ -19,6 +19,36 @@ class ProfileTests(unittest.TestCase):
                 path = ROOT / picture.find(tag).get(attr)
                 self.assertTrue(ElementTree.parse(path).getroot().tag.endswith("}svg"))
 
+    def test_clickable_cards(self):
+        from scripts.build_cards import LINKS, PROJECTS, project, social
+
+        markup = (ROOT / "README.md").read_text(encoding="utf8")
+        profile = ElementTree.fromstring(f"<main>{markup}</main>")
+        anchors = list(profile.iter("a"))
+        for rows, render_card in [(PROJECTS, project), (LINKS, social)]:
+            for index, row in enumerate(rows):
+                stem = "assets/cards/" + row[0]
+                links = [
+                    a
+                    for a in anchors
+                    if a.find("picture/img").get("src") == stem + ".svg"
+                ]
+                self.assertTrue(links)
+                for link in links:
+                    self.assertTrue(
+                        link.get("href").startswith(("https://", "mailto:"))
+                    )
+                    self.assertEqual(link.find("picture/img").get("width"), "49%")
+                    self.assertEqual(
+                        link.find("picture/source").get("srcset"), stem + "-mobile.svg"
+                    )
+                for suffix in ["", "-mobile"]:
+                    path = ROOT / (stem + suffix + ".svg")
+                    self.assertEqual(
+                        path.read_text(encoding="utf8"),
+                        render_card(row, index, bool(suffix)),
+                    )
+
     def test_streak_across_weeks(self):
         days = [
             {

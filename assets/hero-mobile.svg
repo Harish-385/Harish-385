@@ -21,6 +21,17 @@
     .frame { animation: draw 1.7s cubic-bezier(.2,.7,.2,1) both; }
     .accent { animation: draw 1.1s .35s cubic-bezier(.2,.7,.2,1) both; }
   }
+
+  .gleam { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gleam { animation: gleam 14s ease-in-out infinite; }
+  }
+  @keyframes gleam {
+    0%, 40%, 100% { opacity: 0; transform: translateX(-50%); }
+    45% { opacity: .09; }
+    69% { opacity: .09; }
+    76%, 99% { opacity: 0; transform: translateX(115%); }
+  }
   @keyframes drift { to { transform: translateX(5%); } }
   @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
 </style>
@@ -28,6 +39,12 @@
   <g clip-path="url(#bounds)">
   <rect class="paper" width="400" height="230"/>
 
+  <linearGradient id="glow">
+    <stop stop-color="currentColor" stop-opacity="0"/>
+    <stop offset=".55" stop-color="currentColor"/>
+    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient>
+  <g class="gleam"><rect width="35%" height="100%" transform="skewX(-24)" fill="url(#glow)"/></g>
   <path class="bands" stroke-width="12" d="M-30 48L40 -22 M-20 69L70 -21 M96 255L376 -25 M130 255L410 -25"/>
   <path class="frame" fill="none" stroke-width="1.2" style="--length:452; stroke-dasharray:452"
         d="M319 169H260V61H378V169H319"/>
