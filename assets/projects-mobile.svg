@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="448" viewBox="0 0 400 448">
+  <rect width="400" height="448" rx="12" fill="#0e192b"/>
+  <text x="22" y="43" font-size="28" fill="#f3eee3" font-family="Georgia, serif">Selected projects</text>
+  <path d="M22 65h356" stroke="#34455c"/>
+  <text x="22" y="95" font-size="22" fill="#f3eee3" font-family="Georgia, serif">Toknix</text>
+  <text x="22" y="121" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">Estimate token usage and compare</text>
+  <text x="22" y="142" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">costs across language models.</text>
+  <path d="M22 160h356" stroke="#34455c"/>
+  <text x="22" y="190" font-size="22" fill="#f3eee3" font-family="Georgia, serif">PlacementAssist</text>
+  <text x="22" y="216" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">Analyze résumés and practice communication</text>
+  <text x="22" y="237" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">with AI for campus placements.</text>
+  <path d="M22 255h356" stroke="#34455c"/>
+  <text x="22" y="285" font-size="22" fill="#f3eee3" font-family="Georgia, serif">Raw Mill Control</text>
+  <text x="22" y="311" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">Predict residue levels and guide mill operation</text>
+  <text x="22" y="332" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">with a fuzzy advisory system.</text>
+  <path d="M22 350h356" stroke="#34455c"/>
+  <text x="22" y="380" font-size="22" fill="#f3eee3" font-family="Georgia, serif">Bifacial PV</text>
+  <text x="22" y="406" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">Use sensor data to estimate losses in</text>
+  <text x="22" y="427" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">bifacial solar panels.</text>
+</svg>

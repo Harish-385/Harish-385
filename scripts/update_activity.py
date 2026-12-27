@@ -1,0 +1,111 @@
+"""Generate an SVG contribution calendar from GitHub's GraphQL API."""
+
+import json
+import os
+import urllib.request
+from datetime import date
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "assets" / "activity.svg"
+COLORS = ["#22324a", "#665b4d", "#9b825d", "#c2a576", "#f0d49d"]
+
+
+def tx(x, y, value, size=16, color="#f3eee3", weight="400", font="Arial, sans-serif"):
+    return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>'
+
+
+def render(calendar, mobile=False):
+    body = tx(42, 67, "GitHub activity", 40, font="Georgia, serif")
+    body += tx(42, 100, "Contributions over the past year", 18, "#dfc598")
+    days = calendar["weeks"]
+    flat = [d for w in days for d in w["contributionDays"]]
+    counts = [d["contributionCount"] for d in flat]
+    active = sum(n > 0 for n in counts)
+    streak = best = 0
+    for count in counts:
+        streak = streak + 1 if count else 0
+        best = max(best, streak)
+    for x, value, label in [
+        (42, calendar["totalContributions"], "CONTRIBUTIONS"),
+        (345, active, "ACTIVE DAYS"),
+        (640, best, "LONGEST STREAK (DAYS)"),
+    ]:
+        body += tx(x, 143, value, 32, weight="700") + tx(
+            x, 164, label, 11, "#d8ba84", "700"
+        )
+    if mobile:
+        body = tx(22, 42, "GitHub activity", 28, font="Georgia, serif")
+        body += tx(22, 70, "Past year · " + date.today().isoformat(), 15, "#dfc598")
+        for x, value, label in [
+            (22, calendar["totalContributions"], "Contributions"),
+            (160, active, "Active days"),
+            (280, best, "Best streak"),
+        ]:
+            body += tx(x, 111, value, 27) + tx(x, 135, label, 15, "#c1c9d6")
+        body += '<g transform="translate(-12 75) scale(.42)">'
+    spacing = min(16.0, 848 / max(len(days), 1))
+    for idx, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+        if not mobile:
+            body += tx(42, 211 + idx * 15, label, 11, "#dfc598")
+    for wk, week in enumerate(days):
+        x = 89 + wk * spacing
+        for d in week["contributionDays"]:
+            y = 198 + d["weekday"] * 15
+            n = d["contributionCount"]
+            level = (
+                0 if n == 0 else 1 if n <= 2 else 2 if n <= 5 else 3 if n <= 10 else 4
+            )
+            body += f'<rect x="{x:.2f}" y="{y}" width="{min(12, spacing - 2):.2f}" height="12" rx="2" fill="{COLORS[level]}"><title>{escape(d["date"])}: {n} contributions</title></rect>'
+    if days and not mobile:
+        last_x = 89 + (len(days) - 1) * spacing
+        body += f'<rect class="motion" x="{last_x - 2:.2f}" y="195" width="{spacing:.2f}" height="108" rx="3" stroke="#d8ba84" stroke-width="1.2" fill="none"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></rect>'
+    if mobile:
+        return f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225"><title>GitHub contributions</title><rect width="400" height="225" rx="12" fill="#0e192b"/>{body}</g></svg>'
+    body += tx(
+        42,
+        338,
+        f"Source: GitHub contribution calendar · refreshed {date.today().isoformat()}",
+        13,
+        "#b5c2d3",
+    )
+    body += tx(798, 338, "Less", 11, "#d8ba84")
+    for i, c in enumerate(COLORS):
+        body += f'<rect x="{828 + i * 15}" y="328" width="12" height="12" rx="2" fill="{c}"/>'
+    body += tx(911, 338, "More", 11, "#d8ba84")
+    h = 369
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub contribution calendar"><style>@media (prefers-reduced-motion: reduce) {{ .motion {{ display:none }} }}</style><rect x=".5" y=".5" width="999" height="{h - 1}" rx="13" fill="#0e192b" stroke="#34455c"/>{body}</svg>'
+
+
+def fetch():
+    token = os.environ["GITHUB_TOKEN"]
+    login = os.environ.get("GITHUB_LOGIN", "Harish-385")
+    query = """query($login: String!) {user(login: $login) {contributionsCollection {contributionCalendar {totalContributions weeks {contributionDays {date weekday contributionCount}}}}}}"""
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
+        headers={
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+            "User-Agent": "Harish-profile-activity",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as response:
+        result = json.load(response)
+    if result.get("errors"):
+        raise RuntimeError(str(result["errors"]))
+    return result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+
+
+def write_calendar(calendar):
+    if not any(week["contributionDays"] for week in calendar["weeks"]):
+        raise ValueError("Empty calendar. Keeping the previous snapshot.")
+    desktop = render(calendar)
+    mobile = render(calendar, mobile=True)
+    OUT.write_text(desktop, encoding="utf-8")
+    OUT.with_name("activity-mobile.svg").write_text(mobile, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write_calendar(fetch())
