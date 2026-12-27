@@ -19,18 +19,18 @@ STYLE = """<style>
   }
   .scan, .shine { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .scan { animation: scan 2.6s ease-in-out infinite; }
-    .shine { animation: sweep 2.4s ease-in-out .25s infinite both; }
+    .scan { animation: scan 5s ease-in-out infinite; }
+    .shine { animation: sweep 4.5s ease-in-out .6s infinite both; }
   }
   @keyframes scan {
     0% { opacity: 0; transform: translateX(0); }
-    14%, 58% { opacity: .26; }
-    76%, 100% { opacity: 0; transform: translateX(812px); }
+    12%, 45% { opacity: .22; }
+    62%, 100% { opacity: 0; transform: translateX(812px); }
   }
   @keyframes sweep {
     0% { opacity: 0; transform: translateX(-45%); }
-    12%, 46% { opacity: .22; }
-    64%, 100% { opacity: 0; transform: translateX(145%); }
+    10%, 36% { opacity: .18; }
+    54%, 100% { opacity: 0; transform: translateX(145%); }
   }
 </style>"""
 

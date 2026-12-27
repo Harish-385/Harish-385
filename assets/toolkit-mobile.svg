@@ -18,14 +18,14 @@
     }
     .highlight, .shine { opacity: 0; fill: currentColor; }
     @media (prefers-reduced-motion: no-preference) {
-      .highlight { animation: focus 2.4s ease-in-out infinite both; }
-      .shine { animation: sweep 2.4s ease-in-out .24s infinite both; }
+      .highlight { animation: focus 5s ease-in-out infinite both; }
+      .shine { animation: sweep 4.5s ease-in-out .55s infinite both; }
     }
-    @keyframes focus { 0%, 24%, 100% { opacity: 0; } 12% { opacity: .14; } }
+    @keyframes focus { 0%, 18%, 100% { opacity: 0; } 9% { opacity: .12; } }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-45%); }
-      12%, 46% { opacity: .24; }
-      64%, 100% { opacity: 0; transform: translateX(145%); }
+      10%, 36% { opacity: .20; }
+      54%, 100% { opacity: 0; transform: translateX(145%); }
     }
   </style>
   <defs>
@@ -40,10 +40,10 @@
   <rect class="paper" width="400" height="320"/>
   <g class="shine"><rect transform="skewX(-20)" x="0" width="168" height="320" fill="url(#light)"/></g>
   <path class="bands" stroke-width="11" d="M302 58L380 -20 M329 58L407 -20"/>
-  <rect class="highlight" x="12" y="60" width="376" height="57" rx="7" style="animation-delay:0s"/>
-  <rect class="highlight" x="12" y="123" width="376" height="57" rx="7" style="animation-delay:0.22s"/>
-  <rect class="highlight" x="12" y="186" width="376" height="57" rx="7" style="animation-delay:0.44s"/>
-  <rect class="highlight" x="12" y="249" width="376" height="57" rx="7" style="animation-delay:0.66s"/>
+  <rect class="highlight" x="12" y="60" width="376" height="57" rx="7" style="animation-delay:0.2s"/>
+  <rect class="highlight" x="12" y="123" width="376" height="57" rx="7" style="animation-delay:0.65s"/>
+  <rect class="highlight" x="12" y="186" width="376" height="57" rx="7" style="animation-delay:1.1s"/>
+  <rect class="highlight" x="12" y="249" width="376" height="57" rx="7" style="animation-delay:1.55s"/>
   <text class="heading" x="22" y="43" font-size="28">Technical expertise</text>
   <text class="label" x="22" y="82" font-size="13">AI &amp; ML</text>
   <text class="body" x="22" y="108" font-size="16">Python · scikit-learn · LangChain · RAG / LLMs</text>
