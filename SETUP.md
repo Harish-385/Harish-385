@@ -11,6 +11,6 @@ The workflow uses the repository owner and the built-in GitHub token. It needs p
 ## Local changes
 
 - Edit static sections in both the desktop and mobile SVGs in assets/.
-- To rebuild both headers from the original AI-rendered portrait, install Pillow with `python -m pip install Pillow` and run `python scripts/build_hero.py`. The headers embed compressed WebP copies.
+- To rebuild both headers from the original AI-rendered portrait, install Pillow with `python -m pip install Pillow` and run `python scripts/build_hero.py`. The headers embed compressed WebP copies. Both use the viewer’s color scheme and show a static frame when reduced motion is enabled.
 - Run `python -m unittest discover -s tests` from the repository root. The checks run offline with the Python standard library.
 - To refresh locally, set GITHUB_TOKEN in your environment and run `python scripts/update_activity.py`. GITHUB_LOGIN defaults to Harish-385.

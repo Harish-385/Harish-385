@@ -1,4 +1,4 @@
-"""Build the animated hero using a local transparent PNG portrait."""
+"""Build responsive, self-contained monochrome profile banners."""
 
 from base64 import b64encode
 from io import BytesIO
@@ -6,60 +6,93 @@ from pathlib import Path
 
 from PIL import Image
 
-base = Path(__file__).resolve().parents[1]
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 
 def encode_portrait(width):
     buffer = BytesIO()
-    with Image.open(base / "assets/portrait.png") as image:
+    with Image.open(ASSETS / "portrait.png") as image:
         image.thumbnail((width, width), Image.Resampling.LANCZOS)
         image.save(buffer, "WEBP", quality=92, method=6)
     return b64encode(buffer.getvalue()).decode("ascii")
 
 
-portrait = encode_portrait(740)
-svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
-<title id="title">Harish S — AI Engineering</title><desc id="desc">Building intelligent systems. Midnight navy hero with champagne orbital animation and black-and-white portrait.</desc>
-<defs><clipPath id="frame"><rect width="1200" height="350" rx="12"/></clipPath><style>@media (prefers-reduced-motion:reduce){{.motion{{display:none}}}}</style></defs>
-<g clip-path="url(#frame)">
-<rect width="1200" height="350" fill="#0e192b"/>
-<g fill="none" stroke="#d8ba84" stroke-width="1.7">
-<ellipse cx="960" cy="220" rx="260" ry="128" transform="rotate(-25 960 220)" opacity=".9"/>
-<ellipse cx="960" cy="220" rx="232" ry="88" transform="rotate(-35 960 220)" opacity=".7"/>
-</g>
-<path d="M70 47H660" stroke="#566578" stroke-width=".7"/>
-<text x="65" y="150" fill="#f3eee3" font-family="Georgia, Times New Roman, serif" font-size="96" letter-spacing="2">HARISH S</text>
-<text x="71" y="195" font-family="Georgia, Times New Roman, serif" font-size="24" letter-spacing="8" fill="#e2c48c">AI ENGINEERING</text>
-<path d="M72 225H220" stroke="#e2c48c" stroke-width="2"/>
-<text x="71" y="270" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="30" fill="#f3eee3">Building intelligent systems.</text>
-<text x="72" y="310" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#bbc7d5" letter-spacing=".5">LLMs · RAG · AI Agents · Python · FastAPI</text>
-<g transform="translate(960 220) rotate(-25)">
-<circle cx="0" cy="-128" r="5" fill="#f1d5a2"/>
-<circle class="motion" r="6" fill="#f1d5a2"><animateMotion path="M260 0 A260 128 0 1 1 -260 0 A260 128 0 1 1 260 0" dur="13s" repeatCount="indefinite"/></circle>
-</g>
-<g transform="translate(960 220) rotate(-35)">
-<circle class="motion" r="4" fill="#f1d5a2"><animateMotion path="M-232 0 A232 88 0 1 1 232 0 A232 88 0 1 1 -232 0" dur="9s" repeatCount="indefinite"/></circle>
-</g>
-<image x="780" y="33" width="370" height="317" preserveAspectRatio="xMidYMax meet" xlink:href="data:image/webp;base64,{portrait}"/>
-</g><rect x=".5" y=".5" width="1199" height="349" rx="12" fill="none" stroke="#34455c"/>
-</svg>"""
-(base / "assets/hero.svg").write_text(svg, encoding="utf-8")
+STYLE = """
+  svg { color: #090a0c; }
+  .paper { fill: #f7f8fa; }
+  .bands { stroke: #e7eaee; }
+  .label, .tools { font-family: Arial, Helvetica, sans-serif; }
+  .name, .motto { font-family: "Times New Roman", Times, serif; }
+  .motto { font-style: italic; }
+  .frame { stroke: currentColor; opacity: .65; }
+  .accent { stroke: currentColor; }
+  @media (prefers-color-scheme: dark) {
+    svg { color: #fafafa; }
+    .paper { fill: #141619; }
+    .bands { stroke: #202327; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bands { animation: drift 16s ease-in-out infinite alternate; }
+    .frame { animation: draw 1.7s cubic-bezier(.2,.7,.2,1) both; }
+    .accent { animation: draw 1.1s .35s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes drift { to { transform: translateX(5%); } }
+  @keyframes draw { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
+"""
 
-mobile = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="190" viewBox="0 0 400 190">
-<title>Harish S | AI Engineering</title>
-<style>@media(prefers-reduced-motion:reduce){{.motion{{display:none}}}}</style>
-<clipPath id="frame"><rect width="400" height="190" rx="12"/></clipPath>
-<g clip-path="url(#frame)">
-<rect width="400" height="190" fill="#0e192b"/>
-<g transform="translate(341 120) rotate(-35)">
-<ellipse rx="113" ry="60" fill="none" stroke="#d8ba84"/>
-<circle class="motion" r="3" fill="#f1d5a2"><animateMotion path="M113 0A113 60 0 1 1 -113 0A113 60 0 1 1 113 0" dur="13s" repeatCount="indefinite"/></circle>
-</g>
-<image x="217" y="28" width="190" height="162" xlink:href="data:image/webp;base64,{encode_portrait(440)}"/>
-<text x="19" y="65" font-family="Georgia,serif" font-size="40" fill="#f3eee3">HARISH S</text>
-<text x="21" y="92" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="#e2c48c">AI ENGINEERING</text>
-<path d="M21 109h52" stroke="#e2c48c"/>
-<text x="21" y="137" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#f3eee3">Building intelligent systems.</text>
-<text x="21" y="166" font-family="Arial,sans-serif" font-size="14" fill="#c1c9d6">LLMs · RAG · AI Agents</text>
-</g></svg>"""
-(base / "assets/hero-mobile.svg").write_text(mobile, encoding="utf8")
+DESKTOP = """
+  <path class="bands" stroke-width="30" d="M-70 145L130 -55 M-30 190L215 -55 M392 460L912 -60 M476 460L996 -60"/>
+  <path class="frame" fill="none" stroke-width="1.7" style="--length:988; stroke-dasharray:988"
+        d="M1010 303H878V72H1141V303H1010"/>
+  <g fill="currentColor">
+    <path d="M124 65v29 M528 65v29" stroke="currentColor" stroke-width="2"/>
+    <text class="label" x="158" y="89" font-size="29" letter-spacing="8" textLength="334" lengthAdjust="spacingAndGlyphs">AI ENGINEERING</text>
+    <text class="name" x="117" y="210" font-size="126" textLength="583" lengthAdjust="spacingAndGlyphs">HARISH S</text>
+    <text class="motto" x="121" y="265" font-size="41" letter-spacing="1.8" textLength="520" lengthAdjust="spacingAndGlyphs">Building intelligent systems.</text>
+    <path class="accent" stroke-width="2" style="--length:60; stroke-dasharray:60" d="M121 315h60"/>
+    <text class="tools" x="212" y="322" font-size="22" letter-spacing="2" textLength="530" lengthAdjust="spacingAndGlyphs">LLMs · RAG · AI Agents · Python · FastAPI</text>
+  </g>"""
+
+MOBILE = """
+  <path class="bands" stroke-width="12" d="M-30 48L40 -22 M-20 69L70 -21 M96 255L376 -25 M130 255L410 -25"/>
+  <path class="frame" fill="none" stroke-width="1.2" style="--length:452; stroke-dasharray:452"
+        d="M319 169H260V61H378V169H319"/>
+  <g fill="currentColor">
+    <path d="M22 31v14 M209 31v14" stroke="currentColor" stroke-width="1.4"/>
+    <text class="label" x="35" y="43" font-size="14" letter-spacing="3" textLength="161" lengthAdjust="spacingAndGlyphs">AI ENGINEERING</text>
+    <text class="name" x="19" y="101" font-size="49" textLength="220" lengthAdjust="spacingAndGlyphs">HARISH S</text>
+    <text class="motto" x="21" y="132" font-size="19" textLength="213" lengthAdjust="spacingAndGlyphs">Building intelligent systems.</text>
+    <path class="accent" stroke-width="1.6" style="--length:41; stroke-dasharray:41" d="M22 153h41"/>
+    <text class="tools" x="21" y="182" font-size="15" letter-spacing=".5">LLMs · RAG · AI Agents</text>
+    <text class="tools" x="21" y="204" font-size="15" letter-spacing=".5">Python · FastAPI</text>
+  </g>"""
+
+
+def build(mobile=False):
+    if mobile:
+        width, height, layout = 400, 230, MOBILE
+        x, y, size = 210, 46, 215
+    else:
+        width, height, layout = 1200, 400, DESKTOP
+        x, y, size = 799, 50, 409
+
+    portrait = encode_portrait(size * 2)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+  <title id="title">Harish S — AI Engineering</title>
+  <desc id="desc">Building intelligent systems. LLMs, RAG, AI agents, Python and FastAPI.</desc>
+  <style>{STYLE}</style>
+  <clipPath id="bounds"><rect width="{width}" height="{height}" rx="12"/></clipPath>
+  <g clip-path="url(#bounds)">
+  <rect class="paper" width="{width}" height="{height}"/>
+{layout}
+  <image x="{x}" y="{y}" width="{size}" height="{height-y}" preserveAspectRatio="xMidYMax meet"
+         xlink:href="data:image/webp;base64,{portrait}"/>
+  </g>
+</svg>
+"""
+
+
+if __name__ == "__main__":
+    for filename, mobile in [("hero.svg", False), ("hero-mobile.svg", True)]:
+        (ASSETS / filename).write_text(build(mobile), encoding="utf-8")
