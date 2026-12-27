@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="75" viewBox="0 0 1000 75" role="img" aria-labelledby="title desc"><title id="title">From problem to production</title><desc id="desc">An animated silver signal travels along a line.</desc><defs><clipPath id="frame"><rect width="1000" height="75" rx="13"/></clipPath><style>@media (prefers-reduced-motion: reduce) { .motion { display:none } }</style></defs><g clip-path="url(#frame)"><rect width="1000" height="75" fill="#0e192b"/><g fill="none" stroke="#d8ba84" opacity=".15"><ellipse cx="910" cy="120" rx="210" ry="102" transform="rotate(-29 910 120)" stroke-width="1.2"/><ellipse cx="910" cy="120" rx="242" ry="127" transform="rotate(-29 910 120)" stroke-width=".8"/></g><text x="42" y="31" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dfc598" font-weight="600" letter-spacing="2">FROM PROBLEM TO PRODUCTION</text><text x="958" y="31" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#c1c9d6" font-weight="600" text-anchor="end" letter-spacing="1.5">AI  /  SOFTWARE</text><path d="M42 53H958" fill="none" stroke="#45546c" stroke-width="2" /><rect class="motion" x="42" y="51" width="100" height="4" rx="2" fill="#dfc598"><animate attributeName="x" values="42;858;42" dur="8s" repeatCount="indefinite"/></rect></g><rect x=".5" y=".5" width="999" height="74" rx="13" fill="none" stroke="#34455c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="72" viewBox="0 0 1000 72" role="img" aria-labelledby="title">
+  <title id="title">From problem to production</title>
+  <style>
+    svg { color: #090a0c; }
+    .paper { fill: #f7f8fa; }
+    text { fill: currentColor; font-family: Arial, Helvetica, sans-serif; }
+    .heading, .name { font-family: "Times New Roman", Times, serif; }
+    .label { letter-spacing: 1.4px; font-weight: 600; }
+    .body { fill: #373b41; }
+    .rule { stroke: #c7cbd1; }
+    .bands { stroke: #e7eaee; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fafafa; }
+      .paper { fill: #141619; }
+      .body { fill: #ced1d5; }
+      .rule { stroke: #44484d; }
+      .bands { stroke: #202327; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .bands { animation: drift 16s ease-in-out infinite alternate; }
+      .pulse { animation: travel 9s ease-in-out infinite alternate; }
+    }
+    @keyframes drift { to { transform: translateX(5%); } }
+    @keyframes travel { to { transform: translateX(80%); } }
+  </style>
+  <clipPath id="bounds"><rect width="1000" height="72" rx="12"/></clipPath>
+  <g clip-path="url(#bounds)">
+  <rect class="paper" width="1000" height="72"/>
+  <text class="label" x="42" y="32" font-size="15">FROM PROBLEM TO PRODUCTION</text>
+  <path class="rule" d="M42 56H958"/>
+  <path class="pulse" d="M42 56h80" stroke="currentColor" stroke-width="2"/>
+  <text class="label" x="820" y="32" font-size="14">AI / SOFTWARE</text>
+  </g>
+</svg>

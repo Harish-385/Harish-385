@@ -9,16 +9,25 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "activity.svg"
-COLORS = ["#22324a", "#665b4d", "#9b825d", "#c2a576", "#f0d49d"]
+COLORS = [f"var(--day{i})" for i in range(5)]
+STYLE = '''<style>
+  svg { --paper:#f7f8fa; --ink:#090a0c; --body:#373b41;
+        --day0:#e2e5e9; --day1:#a2a7ae; --day2:#72777e; --day3:#41454a; --day4:#090a0c; }
+  @media (prefers-color-scheme: dark) {
+    svg { --paper:#141619; --ink:#fafafa; --body:#ced1d5;
+          --day0:#2b2e33; --day1:#61656b; --day2:#94989e; --day3:#c6c9cd; --day4:#fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { .motion { display:none } }
+</style>'''
 
 
-def tx(x, y, value, size=16, color="#f3eee3", weight="400", font="Arial, sans-serif"):
+def tx(x, y, value, size=16, color="var(--ink)", weight="400", font="Arial, sans-serif"):
     return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>'
 
 
 def render(calendar, mobile=False):
-    body = tx(42, 67, "GitHub activity", 40, font="Georgia, serif")
-    body += tx(42, 100, "Contributions over the past year", 18, "#dfc598")
+    body = tx(42, 67, "GitHub activity", 44, font="Times New Roman, Times, serif")
+    body += tx(42, 100, "Contributions over the past year", 18, "var(--body)")
     days = calendar["weeks"]
     flat = [d for w in days for d in w["contributionDays"]]
     counts = [d["contributionCount"] for d in flat]
@@ -33,22 +42,22 @@ def render(calendar, mobile=False):
         (640, best, "LONGEST STREAK (DAYS)"),
     ]:
         body += tx(x, 143, value, 32, weight="700") + tx(
-            x, 164, label, 11, "#d8ba84", "700"
+            x, 164, label, 11, "var(--body)", "700"
         )
     if mobile:
-        body = tx(22, 42, "GitHub activity", 28, font="Georgia, serif")
-        body += tx(22, 70, "Past year · " + date.today().isoformat(), 15, "#dfc598")
+        body = tx(22, 42, "GitHub activity", 28, font="Times New Roman, Times, serif")
+        body += tx(22, 70, "Past year · " + date.today().isoformat(), 15, "var(--body)")
         for x, value, label in [
             (22, calendar["totalContributions"], "Contributions"),
             (160, active, "Active days"),
             (280, best, "Best streak"),
         ]:
-            body += tx(x, 111, value, 27) + tx(x, 135, label, 15, "#c1c9d6")
+            body += tx(x, 111, value, 27) + tx(x, 135, label, 15, "var(--body)")
         body += '<g transform="translate(-12 75) scale(.42)">'
     spacing = min(16.0, 848 / max(len(days), 1))
     for idx, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         if not mobile:
-            body += tx(42, 211 + idx * 15, label, 11, "#dfc598")
+            body += tx(42, 211 + idx * 15, label, 11, "var(--body)")
     for wk, week in enumerate(days):
         x = 89 + wk * spacing
         for d in week["contributionDays"]:
@@ -60,22 +69,22 @@ def render(calendar, mobile=False):
             body += f'<rect x="{x:.2f}" y="{y}" width="{min(12, spacing - 2):.2f}" height="12" rx="2" fill="{COLORS[level]}"><title>{escape(d["date"])}: {n} contributions</title></rect>'
     if days and not mobile:
         last_x = 89 + (len(days) - 1) * spacing
-        body += f'<rect class="motion" x="{last_x - 2:.2f}" y="195" width="{spacing:.2f}" height="108" rx="3" stroke="#d8ba84" stroke-width="1.2" fill="none"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></rect>'
+        body += f'<rect class="motion" x="{last_x - 2:.2f}" y="195" width="{spacing:.2f}" height="108" rx="3" stroke="var(--body)" stroke-width="1.2" fill="none"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></rect>'
     if mobile:
-        return f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225"><title>GitHub contributions</title><rect width="400" height="225" rx="12" fill="#0e192b"/>{body}</g></svg>'
+        return f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225"><title>GitHub contributions</title>{STYLE}<rect width="400" height="225" rx="12" fill="var(--paper)"/>{body}</g></svg>'
     body += tx(
         42,
         338,
         f"Source: GitHub contribution calendar · refreshed {date.today().isoformat()}",
         13,
-        "#b5c2d3",
+        "var(--body)",
     )
-    body += tx(798, 338, "Less", 11, "#d8ba84")
+    body += tx(798, 338, "Less", 11, "var(--body)")
     for i, c in enumerate(COLORS):
         body += f'<rect x="{828 + i * 15}" y="328" width="12" height="12" rx="2" fill="{c}"/>'
-    body += tx(911, 338, "More", 11, "#d8ba84")
+    body += tx(911, 338, "More", 11, "var(--body)")
     h = 369
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub contribution calendar"><style>@media (prefers-reduced-motion: reduce) {{ .motion {{ display:none }} }}</style><rect x=".5" y=".5" width="999" height="{h - 1}" rx="13" fill="#0e192b" stroke="#34455c"/>{body}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub contribution calendar">{STYLE}<rect x=".5" y=".5" width="999" height="{h - 1}" rx="13" fill="var(--paper)"/>{body}</svg>'
 
 
 def fetch():

@@ -1,9 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="218" viewBox="0 0 400 218">
-  <rect width="400" height="218" rx="12" fill="#0e192b"/>
-  <text x="22" y="43" font-size="28" fill="#f3eee3" font-family="Georgia, serif">Intelligence, engineered.</text>
-  <text x="22" y="80" font-size="17" fill="#c1c9d6" font-family="Arial, sans-serif">I build software that turns data into decisions.</text>
-  <text x="22" y="113" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">B.Tech in AI &amp; Data Science · Class of 2027</text>
-  <text x="22" y="137" font-size="16" fill="#c1c9d6" font-family="Arial, sans-serif">Ramco Institute of Technology</text>
-  <path d="M22 161h356" stroke="#34455c"/>
-  <text x="22" y="194" font-size="15" fill="#e2c48c" font-family="Arial, sans-serif">Data   →   Retrieval   →   Models   →   APIs &amp; UI</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="218" viewBox="0 0 400 218" role="img" aria-labelledby="title">
+  <title id="title">Intelligence, engineered.</title>
+  <style>
+    svg { color: #090a0c; }
+    .paper { fill: #f7f8fa; }
+    text { fill: currentColor; font-family: Arial, Helvetica, sans-serif; }
+    .heading, .name { font-family: "Times New Roman", Times, serif; }
+    .label { letter-spacing: 1.4px; font-weight: 600; }
+    .body { fill: #373b41; }
+    .rule { stroke: #c7cbd1; }
+    .bands { stroke: #e7eaee; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fafafa; }
+      .paper { fill: #141619; }
+      .body { fill: #ced1d5; }
+      .rule { stroke: #44484d; }
+      .bands { stroke: #202327; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .bands { animation: drift 16s ease-in-out infinite alternate; }
+      .pulse { animation: travel 9s ease-in-out infinite alternate; }
+    }
+    @keyframes drift { to { transform: translateX(5%); } }
+    @keyframes travel { to { transform: translateX(80%); } }
+  </style>
+  <clipPath id="bounds"><rect width="400" height="218" rx="12"/></clipPath>
+  <g clip-path="url(#bounds)">
+  <rect class="paper" width="400" height="218"/>
+  <path class="bands" stroke-width="11" d="M302 58L380 -20 M329 58L407 -20"/>
+  <text class="heading" x="22" y="43" font-size="28">Intelligence, engineered.</text>
+  <text class="body" x="22" y="80" font-size="17">I build software that turns data into decisions.</text>
+  <text class="body" x="22" y="113" font-size="16">B.Tech in AI &amp; Data Science · Class of 2027</text>
+  <text class="body" x="22" y="137" font-size="16">Ramco Institute of Technology</text>
+  <path class="rule" d="M22 161h356"/>
+  <text class="body" x="22" y="194" font-size="15">Data   →   Retrieval   →   Models   →   APIs &amp; UI</text>
+  </g>
 </svg>
